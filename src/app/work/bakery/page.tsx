@@ -132,7 +132,7 @@ export default function BakeryPage() {
       <section>
         <Kicker>What I changed after the first version</Kicker>
         <p className={`mb-8 ${prose}`}>
-          I built the first version, used it, and changed what bothered me. Three of those changes:
+          Once the first version was built, I went over it myself and changed what bothered me. Three of those changes:
         </p>
         <div className="space-y-10">
           {changes.map((c) => (

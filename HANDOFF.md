@@ -34,7 +34,7 @@ Need Talia:
 - Is the Y persona based on interviews or on her tutoring experience? Nothing on the page claims research now.
 - Chef Coach: which design tokens are really hers (the tokens doc sits in a Figma section marked to ignore).
 - Bubble survey sample size.
-- A screenshot of the bakery admin / theme editor (decision 05 has no image). Any real number from the bakery.
+- Any real number from the bakery.
 - Whether AudioCodes asked for the redesign or it was self-initiated; whether Heichal Etzion went live.
 - SPARK screens in her Figma: "Start the addiction" button, "let's Create you a profile", "Curios".
 Need another session (Figma MCP quota ran out; Behance blocked automated browsing):

@@ -70,6 +70,7 @@ const moments: Moment[] = [
     decision:
       "Designed an admin dashboard with a live theme editor (colors, type and spacing with a real-time preview), plus a built-in check that flags any color pairing failing WCAG contrast before it ships, and simple tools to add curated homepage sections without touching a file.",
     why: "The user of this screen is a business owner on a busy Tuesday, not a developer in a demo. The design has to hold up for her.",
+    shot: { src: "/images/work/bakery/admin.webp", w: 956, h: 1480, alt: "Theme editor in the admin with a live preview of a product card above a list of colour fields", caption: "The theme editor in the admin. Preview on top, colours below." },
   },
 ];
 

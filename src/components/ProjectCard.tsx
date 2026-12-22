@@ -7,7 +7,7 @@ export default function ProjectCard({ project, priority = false }: { project: Pr
   return (
     <Link
       href={`/work/${project.slug}`}
-      className="group grid grid-cols-1 gap-x-12 gap-y-5 border-t border-rule py-10 sm:py-12 lg:grid-cols-[1.15fr_1fr] lg:items-center"
+      className="group grid grid-cols-1 gap-x-12 gap-y-5 lg:grid-cols-[1.15fr_1fr] lg:items-start"
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[10px] bg-canvas ring-1 ring-rule transition-shadow duration-200 group-hover:ring-2 group-hover:ring-select">
         <Image
@@ -19,7 +19,7 @@ export default function ProjectCard({ project, priority = false }: { project: Pr
           className="object-cover"
         />
       </div>
-      <div>
+      <div className="lg:pt-1">
         <h3 className="text-[26px] leading-tight font-semibold tracking-[-0.02em] text-graphite group-hover:text-select lg:text-[32px]">
           {project.title}
         </h3>

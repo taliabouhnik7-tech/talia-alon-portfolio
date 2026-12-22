@@ -8,7 +8,7 @@ const links = [
 
 export default function ContactFooter() {
   return (
-    <footer id="contact" className="scroll-mt-16 border-t border-rule bg-canvas">
+    <footer id="contact" className="relative z-10 scroll-mt-16 border-t border-rule bg-canvas">
       <div className="mx-auto max-w-[1200px] px-5 py-16 sm:px-8 sm:py-20">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
           <div>

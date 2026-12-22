@@ -104,7 +104,7 @@ export default function BubblePage() {
 
       <section>
         <Kicker>Presentation</Kicker>
-        <FigmaEmbed fileKey="jF3JgkJZQszBSHgztRcIAl" fileName="Bubble" nodeId="1204:645" title="Bubble presentation" device="mobile" />
+        <FigmaEmbed fileKey="jF3JgkJZQszBSHgztRcIAl" fileName="Bubble" nodeId="1204:645" title="Bubble presentation" device="slides" />
       </section>
     </CaseStudy>
   );

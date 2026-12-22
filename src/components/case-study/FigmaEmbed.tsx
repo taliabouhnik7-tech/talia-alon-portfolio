@@ -20,13 +20,16 @@ export default function FigmaEmbed({
   nodeId: string;
   title: string;
   poster?: string;
-  /** A phone prototype is scaled to fit whole, in a taller frame, so the phone is never cut off. */
-  device?: "desktop" | "mobile";
+  /**
+   * A phone prototype is scaled to fit whole, in a taller frame, so the phone is never cut off.
+   * Slides are fitted whole too, without the phone body Figma adds when the file is set to a phone.
+   */
+  device?: "desktop" | "mobile" | "slides";
 }) {
   const [open, setOpen] = useState(false);
   const dash = nodeId.replace(":", "-");
   const slug = encodeURIComponent(fileName.replace(/\s+/g, "-"));
-  const params = `node-id=${dash}&starting-point-node-id=${dash}&scaling=${device === "mobile" ? "scale-down" : "scale-down-width"}&content-scaling=fixed`;
+  const params = `node-id=${dash}&starting-point-node-id=${dash}&scaling=${device === "desktop" ? "scale-down-width" : "scale-down"}&content-scaling=fixed${device === "slides" ? "&device-frame=0" : ""}`;
   const openUrl = `https://www.figma.com/proto/${fileKey}/${slug}?${params}`;
   const embedUrl = `https://embed.figma.com/proto/${fileKey}/${slug}?${params}&embed-host=talia-alon-portfolio&hide-ui=1`;
 

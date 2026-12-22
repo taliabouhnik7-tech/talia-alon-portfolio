@@ -117,14 +117,14 @@ type Geo = {
 };
 
 // Phone, in the same 610 x 440 drawing space.
-const PX = 210, PY = 20, PW = 190, PH = 400, PR = 30;
+const PX = 207, PY = 20, PW = 196, PH = 400, PR = 22;
 type R5 = [number, number, number, number, number];
 // The wireframe boxes sit where the real bakery screen has its header, banner,
 // active category pill and product cards, so the screenshot lands on top of them.
 const UI = {
-  header: [PX + 150, PY + 7, 28, 8, 3] as R5,
+  header: [PX + 163, PY + 6, 26, 9, 3] as R5,
   card: [PX + 1, PY + 21, PW - 2, 80, 0] as R5,
-  pill: [PX + 163, PY + 142, 24, 16, 8] as R5,
+  pill: [PX + 166, PY + 142, 23, 16, 8] as R5,
   rows: [0, 1, 2].map((i) => [PX + 7, PY + 186 + i * 56.5, PW - 14, 52, 6] as R5),
 };
 const wireRects: R5[] = [[PX, PY, PW, PH, PR], UI.header, UI.card, UI.pill, ...UI.rows];
@@ -222,7 +222,6 @@ function sprite(c: RGB) {
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
 const seg = (v: number, a: number, b: number) => clamp((v - a) / (b - a));
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 const smooth = (x: number) => x * x * (3 - 2 * x);
 const rgba = (c: RGB, a: number) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 
@@ -389,20 +388,13 @@ export default function Background() {
       ctx.clearRect(0, 0, w, h);
       const s0 = Math.min(w / 610, h / 440);
       // As the brain turns into the phone, the view moves in so the real screen is large enough to read.
-      const zMax = Math.max(1, Math.min(1.5, (h * 0.96) / (PH * s0)));
+      const zMax = Math.max(1, Math.min(1.5, (h * 0.94) / ((PH + 14) * s0)));
       const s = s0 * (1 + (zMax - 1) * ease(seg(morph, 0.08, 0.5)));
       const ox = w / 2 - 305 * s;
       const oy = h / 2 - 220 * s;
       const X = (x: number) => ox + x * s;
       const Y = (y: number) => oy + y * s;
       const px1 = Math.max(0.8, s); // a "pixel" that stays visible on small screens
-      const txt = (str: string, x: number, y: number, size: number, weight: number, color: string, align: CanvasTextAlign = "left") => {
-        ctx.font = `${weight} ${size * s}px ${font}`;
-        ctx.textAlign = align;
-        ctx.textBaseline = "middle";
-        ctx.fillStyle = color;
-        ctx.fillText(str, X(x), Y(y));
-      };
       const t = now / 1000;
 
       const s1 = seg(morph, 0, 0.42); // points flow into the wireframe
@@ -609,28 +601,27 @@ export default function Background() {
         ctx.restore();
       }
 
-      /* --- the real screen, wiping in over the wireframe --- */
+      /* --- the real screen fades in over the wireframe, inside a phone body --- */
       if (s3 > 0.001) {
-        const a3 = easeOut(clamp(s3 * 1.6));
+        const a3 = ease(clamp(s3 * 1.3));
+        const B = 7; // bezel
+        ctx.save();
+        ctx.globalAlpha = a3;
+        ctx.shadowColor = rgba(GLOW, 0.35);
+        ctx.shadowBlur = 40 * s;
+        roundRect(X(PX - B), Y(PY - B), (PW + B * 2) * s, (PH + B * 2) * s, (PR + B) * s);
+        ctx.fillStyle = "#05070c";
+        ctx.fill();
+        ctx.shadowColor = "transparent";
+        ctx.strokeStyle = "rgba(255,255,255,0.22)";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
         if (shot.complete && shot.naturalWidth) {
-          ctx.save();
-          ctx.shadowColor = rgba(GLOW, 0.35 * a3);
-          ctx.shadowBlur = 40 * s;
           roundRect(X(PX), Y(PY), PW * s, PH * s, PR * s);
-          ctx.clip();
-          ctx.beginPath();
-          ctx.rect(X(PX), Y(PY), PW * s, PH * s * ease(clamp(s3 * 1.25)));
           ctx.clip();
           ctx.imageSmoothingQuality = "high";
           ctx.drawImage(shot, X(PX), Y(PY), PW * s, PH * s);
-          ctx.restore();
         }
-        ctx.save();
-        ctx.globalAlpha = a3;
-        roundRect(X(PX), Y(PY), PW * s, PH * s, PR * s);
-        ctx.strokeStyle = "rgba(255,255,255,0.28)";
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
         ctx.restore();
       }
 

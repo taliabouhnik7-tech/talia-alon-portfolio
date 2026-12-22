@@ -64,4 +64,4 @@ her answers), and an outcome line per case study.
 
 `public/cv/Talia_Alon_CV.pdf` is now generated from `cv-source/cv.html` (print to A4 PDF from Chrome).
 Changed: bakery first with a live link, new profile, real Ariel University bullets, Bubble line.
-Talia is not sure of her teaching dates, so the CV and the site give no years or duration for teaching. Do not add them.
+Teaching years (2020-2023 tutoring and PERACH, 2024-2025 Technoda) are confirmed by Talia. Do not state a total such as "five years"; the site says "several years".

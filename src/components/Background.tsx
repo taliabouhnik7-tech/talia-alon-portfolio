@@ -45,6 +45,7 @@ const steps: Step[] = [
   },
   {
     where: "STEM instruction and private tutoring",
+    when: "2020 to 2025",
     title: "Teaching math and science",
     body: "Math tutoring for children and teens, on my own and through the PERACH project, then teaching STEM at Technoda.",
     design: "I bring the same habit to user research: listen longer, find the real question, then design.",

@@ -59,17 +59,21 @@ export default function Path() {
           </p>
 
           {/* On small screens the brain takes its place here, above the list. */}
-          <div data-brain-stage-mobile className="mt-8 h-[44vh] lg:hidden" />
+          <div
+            data-brain-stage-mobile
+            className="sticky top-16 z-[5] -mx-5 mt-6 h-[34vh] border-b border-rule bg-frame/92 backdrop-blur-md sm:-mx-8 lg:hidden"
+          />
 
-          <ol className="mt-10 lg:mt-12">
+          <ol className="mt-4 lg:mt-12">
             {steps.map((s, i) => (
-              <li key={s.title} data-brain-region={s.region} className="grid grid-cols-[2.25rem_1fr] border-t border-rule py-6">
+              <li key={s.title} data-brain-region={s.region} className="grid grid-cols-[2.25rem_1fr] border-t border-rule py-6 first:border-t-0 lg:first:border-t">
                 <span className="pt-0.5 text-[15px] tabular-nums text-select">{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <p className="text-[15px] text-graphite-soft">{s.where}</p>
-                  <p className="mt-1 text-[14px] text-accent-strong">Lights up: {s.lights}</p>
+                  
                   <h3 className="mt-1 text-[22px] leading-[1.2] font-semibold tracking-[-0.02em] text-graphite">{s.title}</h3>
                   <p className="mt-2 max-w-[48ch] text-[16px] leading-[1.55] text-graphite-soft">{s.gives}</p>
+                  <p className="mt-2 text-[14px] text-accent-strong">{s.lights}</p>
                 </div>
               </li>
             ))}

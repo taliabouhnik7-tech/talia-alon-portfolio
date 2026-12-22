@@ -4,6 +4,7 @@ import Facts from "@/components/case-study/Facts";
 import StatGrid from "@/components/case-study/StatGrid";
 import TierList from "@/components/case-study/TierList";
 import PullQuote from "@/components/case-study/PullQuote";
+import ScrollBoard from "@/components/case-study/ScrollBoard";
 import FigmaEmbed from "@/components/case-study/FigmaEmbed";
 import Kicker from "@/components/Kicker";
 
@@ -104,7 +105,16 @@ export default function BubblePage() {
 
       <section>
         <Kicker>Presentation</Kicker>
-        <FigmaEmbed fileKey="jF3JgkJZQszBSHgztRcIAl" fileName="Bubble" nodeId="1204:645" title="Bubble presentation" device="slides" />
+        {/* The board is served from Talia's own Behance project. In Figma it is clipped to a phone, because the file is set to a phone. */}
+        <ScrollBoard
+          src="https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/612a94246050713.69c331c2899dc.jpg"
+          width={1401}
+          height={8635}
+          alt="The Bubble presentation board, in Hebrew: pain points and solutions, survey results, personas, feature priorities, scenarios, information architecture, colours and type, and the final screens"
+          title="Bubble presentation"
+          href="https://www.behance.net/gallery/246050713/Bubble-Social-App-(UXUI-Case-Study)"
+          hrefLabel="Open on Behance"
+        />
       </section>
     </CaseStudy>
   );

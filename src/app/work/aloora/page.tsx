@@ -76,7 +76,11 @@ export default function AlooraPage() {
 
       <section>
         <Kicker>Try the prototype</Kicker>
-        <FigmaEmbed fileKey="IRFsINNlcfcSURNApbJEKT" fileName="ALOORA" nodeId="173:31" title="ALOORA prototype" poster="/images/work/aloora/collections.webp" />
+        {/* Start nodes are the file's own "Web UI" and "Mobile UI" prototype flows. */}
+        <div className="space-y-8">
+          <FigmaEmbed fileKey="IRFsINNlcfcSURNApbJEKT" fileName="ALOORA" nodeId="1634:1357" title="ALOORA on desktop" poster="/images/work/aloora/collections.webp" />
+          <FigmaEmbed fileKey="IRFsINNlcfcSURNApbJEKT" fileName="ALOORA" nodeId="1205:2099" title="ALOORA on mobile" device="mobile" />
+        </div>
       </section>
 
       <section>

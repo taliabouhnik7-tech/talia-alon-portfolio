@@ -30,7 +30,7 @@ const moments: Moment[] = [
     decision:
       "Kept the filled pill on mobile. On desktop, gave it an outlined treatment that matches the site's other buttons, with a filled state only when a category is active.",
     why: "The two versions need to feel like one product, not look identical. Each fits how people tap or click at that size.",
-    shot: { src: "/images/work/bakery/tabs.webp", w: 448, h: 190, alt: "Mobile category switcher with the active category filled in", caption: "On mobile, the filled pill marks the active category." },
+    shot: { src: "/images/work/bakery/tabs.webp", w: 680, h: 120, alt: "Mobile category switcher with the active category filled in", caption: "On mobile, the filled pill marks the active category." },
   },
   {
     number: "02",
@@ -40,7 +40,7 @@ const moments: Moment[] = [
     decision:
       "Rebuilt it as a single CSS gradient locked to exactly seven equal-width stripes at any screen size. An odd count so the strong brand color always lands on both outer edges.",
     why: "A pattern that shifts density with viewport width reads as accidental. One that holds its rhythm at every size reads as designed.",
-    shot: { src: "/images/work/bakery/stripes.webp", w: 448, h: 340, alt: "Header with seven equal yellow and cream stripes behind the logo", caption: "Seven stripes at every width, brand colour on both edges." },
+    shot: { src: "/images/work/bakery/stripes.webp", w: 790, h: 400, alt: "Site header with red, teal and cream swirls behind a dark sign with the bakery name", caption: "The header on the live site today." },
   },
   {
     number: "03",
@@ -50,7 +50,7 @@ const moments: Moment[] = [
     decision:
       "Rebuilt the hierarchy so price is the dominant element in every row, the product name reads clearly but secondary, and the quantity/remove controls pull back to a quiet, outlined style.",
     why: "The price is what a customer checks twice before sending an order. Everything else in the row should support that glance, not compete with it.",
-    shot: { src: "/images/work/bakery/summary.webp", w: 448, h: 524, alt: "Order summary listing two items with prices and a total of 140 shekels", caption: "The order summary. Orders are sent on WhatsApp." },
+    shot: { src: "/images/work/bakery/summary.webp", w: 976, h: 1168, alt: "Order summary listing two items with prices, two suggestions and a total of 99 shekels", caption: "The order summary. Orders are sent on WhatsApp." },
   },
   {
     number: "04",
@@ -60,7 +60,7 @@ const moments: Moment[] = [
     decision:
       "Designed a two-state control: a small, quiet count badge at rest, which expands into a compact +/- stepper on demand and collapses again once you're done.",
     why: "The control should only be prominent while someone is using it. The rest of the time it is information, not an invitation to act.",
-    shot: { src: "/images/work/bakery/stepper.webp", w: 448, h: 273, alt: "A product with an open quantity stepper above a product with an Add to cart button", caption: "Top: the stepper in use. Below: the resting state." },
+    shot: { src: "/images/work/bakery/stepper.webp", w: 940, h: 576, alt: "A product with a small quantity badge above a product with an open quantity stepper", caption: "Top: the resting count badge. Below: the stepper in use." },
   },
   {
     number: "05",

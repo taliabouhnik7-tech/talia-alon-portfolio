@@ -1,3 +1,4 @@
+import BackLink from "@/components/BackLink";
 import Image from "next/image";
 import Nav from "@/components/Nav";
 import ContactFooter from "@/components/ContactFooter";
@@ -24,7 +25,14 @@ export default function CaseStudy({
 }) {
   return (
     <>
-      <Nav back />
+      <Nav />
+      {/* Floats over the page, so it is always reachable and moves nothing else. */}
+      <BackLink className="fixed bottom-5 left-5 z-40 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-rule bg-canvas/95 py-2 pr-4 pl-3 text-[15px] font-medium text-graphite shadow-[0_6px_24px_rgba(0,0,0,0.45)] backdrop-blur transition-colors hover:border-graphite-soft sm:bottom-8 sm:left-8">
+        <svg aria-hidden width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M10 3.5 5.5 8l4.5 4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        Back
+      </BackLink>
       <main id="main" className="flex-1">
         <CaseStudyHeader meta={meta} title={title} subtitle={subtitle} intro={intro} />
         <div className="mx-auto max-w-4xl space-y-14 px-5 py-12 sm:space-y-16 sm:px-8 sm:py-16">

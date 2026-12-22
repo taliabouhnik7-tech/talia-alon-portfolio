@@ -19,7 +19,7 @@ type RGB = [number, number, number];
 
 const GLOW: RGB = [93, 142, 255];
 const HOT: RGB = [168, 210, 255];
-const DIM: RGB = [86, 112, 168];
+const DIM: RGB = [112, 148, 228];
 const TEXT: RGB = [232, 236, 244];
 const SCREEN = "#0d1220";
 
@@ -38,7 +38,7 @@ const steps: Step[] = [
     where: "Ben Gurion University",
     when: "2021 to 2024",
     title: "B.Sc. in Cognitive & Brain Sciences, minor in math",
-    body: "How people perceive, pay attention, remember and decide, and the research methods behind it: ask a clear question, test it, read the data honestly.",
+    body: "How people perceive, pay attention, remember and decide, and how to test a question honestly.",
     design: "Fewer choices per screen, a clear visual hierarchy, and decisions backed by evidence rather than taste.",
     regions: ["frontal"],
     regionLabel: "Decisions: fewer choices, clearer hierarchy",
@@ -53,22 +53,13 @@ const steps: Step[] = [
     regionLabel: "Language: find the real question",
   },
   {
-    where: "HackerU",
+    where: "HackerU and Udemy",
     when: "2025 to 2026",
-    title: "UX/UI design program",
-    body: "The full process on solo and team projects: research, personas, user flows, information architecture, wireframes, UI and prototypes.",
-    design: "A process I still follow on every project, so nothing gets designed before it's understood.",
-    regions: ["parietal"],
-    regionLabel: "Spatial attention: structure and layout",
-  },
-  {
-    where: "Udemy",
-    when: "2026",
-    title: "Advanced Figma",
-    body: "A certificate course in advanced Figma: building reusable components, responsive layouts and interactive prototypes.",
-    design: "Organised files a developer can build from, not just screens that look right.",
-    regions: ["cerebellum"],
-    regionLabel: "Skill: learned through practice",
+    title: "UX/UI design program and advanced Figma",
+    body: "The full process on solo and team projects, from research to prototype, then a certificate course in advanced Figma.",
+    design: "A process I follow on every project, and organised files a developer can build from.",
+    regions: ["parietal", "cerebellum"],
+    regionLabel: "Structure and layout, then skill through practice",
   },
   {
     where: "Talia Alon Bakery",
@@ -79,18 +70,9 @@ const steps: Step[] = [
     regionLabel: "Vision: what people see first",
   },
   {
-    where: "Ariel University",
-    when: "Since September 2026",
-    title: "Marketing communications coordinator",
-    body: "My current role: coordinating the university's marketing communications.",
-    design: "Daily practice in writing for a real audience and working with many people across an organisation.",
-    regions: ["temporal"],
-    regionLabel: "Language: writing for a real audience",
-  },
-  {
     where: "Now",
     title: "Looking for my next team",
-    body: "I'm looking for a UX/UI role at a product company or a UX consultancy.",
+    body: "I work as a marketing communications coordinator at Ariel University, and I'm looking for a UX/UI role at a product company or a UX consultancy.",
     design: "",
     regions: [],
     regionLabel: "How people think, turned into what they use",
@@ -126,7 +108,7 @@ const STAGES = [
 
 const N = POINT_COUNT;
 const CX = 0, CY = -17, CZ = 12; // brain centre, mm
-const K = 2.45; // drawing units per mm
+const K = 3.15; // drawing units per mm
 const BCX = 305, BCY = 222;
 
 type Geo = {
@@ -469,7 +451,7 @@ export default function Background() {
         const kk = nodeK[i] * brainA;
         const gyr = 0.3 + 0.7 * g.bri[i];
         // the rest of the brain steps back while one region speaks
-        const base = (gyr * lightness * 0.8 + rim * 0.32) * (0.25 + 0.75 * form) * (1 - 0.35 * litMax * brainA);
+        const base = Math.min(1, (gyr * lightness * 1.15 + rim * 0.45) * (0.25 + 0.75 * form) * (1 - 0.4 * litMax * brainA));
         const alpha = (base + (Math.min(1, 0.4 + kk) * fa * gyr - base) * Math.max(kk, 0) + (0.85 - base) * e) * (1 - ease(clamp(s3 * 1.6)));
         if (alpha < 0.02) continue;
         const col = kk > 0.6 ? 2 : kk > 0.15 || e > 0.5 ? 1 : 0;
@@ -477,6 +459,16 @@ export default function Background() {
       }
       ctx.save();
       ctx.globalCompositeOperation = "lighter";
+      // a soft light behind the brain, so it sits in space instead of on a flat page
+      if (brainA > 0.01) {
+        const hr = 250 * s;
+        const hg = ctx.createRadialGradient(X(BCX), Y(BCY), 0, X(BCX), Y(BCY), hr);
+        hg.addColorStop(0, rgba(GLOW, 0.13 * brainA * form));
+        hg.addColorStop(0.6, rgba(GLOW, 0.05 * brainA * form));
+        hg.addColorStop(1, rgba(GLOW, 0));
+        ctx.fillStyle = hg;
+        ctx.fillRect(X(BCX) - hr, Y(BCY) - hr, hr * 2, hr * 2);
+      }
       for (let bi = 0; bi < 30; bi++) {
         const list = buckets[bi];
         if (!list.length) continue;
@@ -484,7 +476,7 @@ export default function Background() {
         ctx.fillStyle = rgba(col, ((bi % 10) + 0.5) / 10);
         ctx.beginPath();
         for (const i of list) {
-          const r = px1 * (1.05 + nodeK[i] * brainA * 0.8 + me[i] * 0.45);
+          const r = px1 * (1.25 + nodeK[i] * brainA * 0.8 + me[i] * 0.45);
           ctx.rect(sx[i] - r / 2, sy[i] - r / 2, r, r);
         }
         ctx.fill();
@@ -495,7 +487,7 @@ export default function Background() {
         for (let i = 0; i < N; i += 3) {
           const kk = nodeK[i] * brainA;
           if (kk < 0.25) continue;
-          ctx.globalAlpha = 0.3 * kk * vis[i] * (0.4 + 0.6 * g.bri[i]);
+          ctx.globalAlpha = 0.42 * kk * vis[i] * (0.4 + 0.6 * g.bri[i]);
           ctx.drawImage(glowSprite, sx[i] - R, sy[i] - R, R * 2, R * 2);
         }
         ctx.globalAlpha = 1;
@@ -850,7 +842,7 @@ export default function Background() {
       <div className="mx-auto grid max-w-[1200px] gap-x-16 px-5 sm:px-8 lg:grid-cols-[1.05fr_1fr]">
         <div className="sticky top-16 z-10 -mx-5 border-b border-rule bg-frame/90 px-5 py-3 backdrop-blur-md sm:-mx-8 sm:px-8 lg:top-24 lg:mx-0 lg:h-[calc(100vh-8rem)] lg:border-0 lg:bg-transparent lg:px-0 lg:py-0 lg:backdrop-blur-none">
           <div className="flex h-[32vh] flex-col lg:h-full lg:justify-center">
-            <canvas ref={canvasRef} aria-hidden className="h-full w-full font-sans lg:h-[80%]" />
+            <canvas ref={canvasRef} aria-hidden className="h-full w-full font-sans lg:h-[86%]" />
             <div className="mt-2 flex flex-col items-center gap-2.5 lg:mt-6">
               <p className="text-center text-[15px] text-graphite-soft" aria-live="polite">
                 {caption}
@@ -884,7 +876,7 @@ export default function Background() {
                   stepRefs.current[i] = el;
                 }}
                 className={`border-rule ${i ? "border-t" : ""} ${
-                  isLast ? "min-h-[150vh] py-12 lg:min-h-[170vh] lg:py-16" : "flex flex-col justify-center py-12 lg:min-h-[64vh] lg:py-16"
+                  isLast ? "min-h-[105vh] py-10 lg:min-h-[118vh] lg:py-12" : "flex flex-col justify-center py-10 lg:min-h-[46vh] lg:py-10"
                 } transition-opacity duration-500 ${active === i || (active === -1 && i === 0) ? "opacity-100" : "lg:opacity-70"}`}
               >
                 <div className={isLast ? "lg:sticky lg:top-[38vh]" : ""}>

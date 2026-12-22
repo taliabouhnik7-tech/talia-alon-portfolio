@@ -17,7 +17,7 @@ export default function Hero() {
         <div className="max-w-[56ch]">
           <p className="text-[18px] leading-[1.6] text-graphite-soft">
             I studied how people think (B.Sc. in Cognitive and Brain Sciences), taught math and
-            science for five years, and now design digital products. One of them is live and
+            science for several years, and now design digital products. One of them is live and
             takes real orders.
           </p>
           <p className="mt-3 text-[16px] leading-[1.6] text-graphite-soft">Based in Hadera, Israel.</p>

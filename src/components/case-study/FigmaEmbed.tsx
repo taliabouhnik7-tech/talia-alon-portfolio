@@ -29,9 +29,13 @@ export default function FigmaEmbed({
   const [open, setOpen] = useState(false);
   const dash = nodeId.replace(":", "-");
   const slug = encodeURIComponent(fileName.replace(/\s+/g, "-"));
-  const params = `node-id=${dash}&starting-point-node-id=${dash}&scaling=${device === "desktop" ? "scale-down-width" : "scale-down"}&content-scaling=fixed${device === "slides" ? "&device-frame=0" : ""}`;
-  const openUrl = `https://www.figma.com/proto/${fileKey}/${slug}?${params}`;
-  const embedUrl = `https://embed.figma.com/proto/${fileKey}/${slug}?${params}&embed-host=talia-alon-portfolio&hide-ui=1`;
+  const params = `node-id=${dash}&starting-point-node-id=${dash}&scaling=${device === "desktop" ? "scale-down-width" : "scale-down"}&content-scaling=fixed`;
+  // Slides open in Figma's canvas viewer. A prototype is clipped to the file's device size, and when
+  // that device is a phone a desktop-sized slide shows only a sliver of itself.
+  const kind = device === "slides" ? "design" : "proto";
+  const query = device === "slides" ? `node-id=${dash}` : params;
+  const openUrl = `https://www.figma.com/${kind}/${fileKey}/${slug}?${query}`;
+  const embedUrl = `https://embed.figma.com/${kind}/${fileKey}/${slug}?${query}&embed-host=talia-alon-portfolio${device === "slides" ? "&footer=false&viewport-controls=true" : "&hide-ui=1"}`;
 
   return (
     <div className="overflow-hidden rounded-[12px] bg-canvas ring-1 ring-rule">
@@ -57,7 +61,9 @@ export default function FigmaEmbed({
               >
                 Load it here
               </button>
-              <p className="text-[15px] text-graphite">Interactive, from Figma. Takes a few seconds to load.</p>
+              <p className="text-[15px] text-graphite">
+                {device === "slides" ? "From Figma. Scroll and zoom to move between slides." : "Interactive, from Figma. Takes a few seconds to load."}
+              </p>
             </div>
           </>
         )}

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import ProjectCard from "@/components/ProjectCard";
 import { projects, WORK_ORDER } from "@/data/projects";
 
@@ -23,10 +22,10 @@ export default function WorkGrid() {
       </div>
 
       <p className="mt-16 border-t border-rule pt-6 text-[15px] text-graphite-soft">
-        I also do brand identity. See the{" "}
-        <Link href="/work/omaka" className="text-graphite underline decoration-graphite/30 underline-offset-4 hover:text-select">
-          OMAKA brand book
-        </Link>
+        More of my work is on{" "}
+        <a href="https://www.behance.net/5dec536b" target="_blank" rel="noreferrer" className="text-graphite underline decoration-graphite/30 underline-offset-4 hover:text-select">
+          Behance
+        </a>
         .
       </p>
     </section>

@@ -25,7 +25,7 @@ export default function AlooraPage() {
     >
       <Facts
         items={[
-          { label: "Team", value: "Four people. We split the screens between us, and I built the presentation." },
+          { label: "Team", value: "Four people. We split the screens between us, and I also built the presentation." },
           { label: "Platform", value: "Desktop and mobile web" },
           { label: "Tools", value: "Figma" },
           { label: "Process", value: "Persona, wireframes, UI for both sizes, prototype" },

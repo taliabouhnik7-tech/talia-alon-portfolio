@@ -10,7 +10,7 @@ import Kicker from "@/components/Kicker";
 export const metadata: Metadata = {
   title: "Bubble | Talia Alon",
   description:
-    "A location-based app that connects Israelis abroad: survey research, scenarios, feature priorities and a Figma prototype.",
+    "A location-based app for getting help from, and meeting, the people around you: survey research, scenarios, feature priorities and a Figma prototype.",
 };
 
 const scenarios = [
@@ -26,8 +26,8 @@ export default function BubblePage() {
       slug="bubble"
       meta="Team of four, mobile app"
       title="Bubble"
-      subtitle="Connecting Israelis abroad by location"
-      intro="An app for finding Israelis nearby when you are abroad: to ask for help, get a recommendation, or get a lost item back to its owner."
+      subtitle="Connecting people who are near each other"
+      intro="An app for reaching the people physically near you, in Israel or abroad: to ask a question, get a recommendation, meet someone, or get a lost item back to its owner."
       cover={{
         src: "/images/work/bubble-cover.png",
         alt: "Four Bubble screens on phones: map view, list view, proximity chat and profile menu",
@@ -47,8 +47,9 @@ export default function BubblePage() {
       <section>
         <Kicker>The problem</Kicker>
         <p className={prose}>
-          Israelis abroad want to know whether other Israelis are nearby, and there is no single place to find local
-          information, a recommendation or help by location. Existing social networks carry antisemitism.
+          The people around you can often answer your question, and you have no way to ask them. Which stop is next
+          on this train. Where to eat in a town you are visiting for the first time. Who nearby would like to meet.
+          Bubble lets people who are physically close help each other, in Israel and abroad.
         </p>
       </section>
 

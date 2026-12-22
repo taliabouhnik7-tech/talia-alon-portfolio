@@ -4,7 +4,6 @@ import Facts from "@/components/case-study/Facts";
 import FigmaEmbed from "@/components/case-study/FigmaEmbed";
 import Kicker from "@/components/Kicker";
 import Shot from "@/components/case-study/Shot";
-import StatGrid from "@/components/case-study/StatGrid";
 
 export const metadata: Metadata = {
   title: "AudioCodes Meeting Insights | Talia Alon",
@@ -35,16 +34,8 @@ export default function AudioCodesPage() {
         <p className={prose}>
           Meeting Insights records a meeting and gives you its summary and transcript. On the original screen the
           header alone holds about twenty controls, two rows of tabs sit above the content, and a large AI warning pushes the
-          summary down the page.
+          summary down the page. The redesigned header keeps four controls.
         </p>
-        <div className="mt-8">
-          <StatGrid
-            stats={[
-              { value: "About 20 to 4", label: "Controls in the screen header, before and after" },
-              { value: "2", label: "Views redesigned: Summary and Transcription" },
-            ]}
-          />
-        </div>
       </section>
 
       <section>

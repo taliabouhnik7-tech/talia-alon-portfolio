@@ -80,7 +80,7 @@ export const projects: Project[] = [
     role: "Team",
     category: "Mobile app",
     description:
-      "A location-based app that helps Israelis abroad find help and each other.",
+      "A location-based app for getting help from, and meeting, the people around you.",
     image: "/images/work/bubble-cover.png",
   },
   {

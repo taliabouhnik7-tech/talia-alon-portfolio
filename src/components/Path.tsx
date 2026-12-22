@@ -5,31 +5,43 @@
 const steps = [
   {
     where: "Ben Gurion University, 2021 to 2024",
+    region: "frontal",
+    lights: "Decisions and planning",
     title: "B.Sc. in Cognitive & Brain Sciences, minor in math",
     gives: "Fewer choices per screen, a clear visual hierarchy, and decisions backed by evidence rather than taste.",
   },
   {
     where: "STEM instruction and private tutoring, 2020 to 2025",
+    region: "temporal",
+    lights: "Language and memory",
     title: "Teaching math and science",
     gives: "The habit I bring to user research: listen longer, find the real question, then design.",
   },
   {
     where: "HackerU, 2025 to 2026",
+    region: "parietal",
+    lights: "Spatial attention",
     title: "UX/UI design program",
     gives: "A full process on solo and team projects, so nothing gets designed before it is understood.",
   },
   {
     where: "Udemy, 2026",
+    region: "cerebellum",
+    lights: "Skill, learned through practice",
     title: "Advanced Figma",
     gives: "Organised files a developer can build from, not just screens that look right.",
   },
   {
     where: "Talia Alon Bakery",
+    region: "occipital",
+    lights: "Vision",
     title: "Designed and launched my own product",
     gives: "Shipping my own design showed me which decisions hold up once real customers use them.",
   },
   {
     where: "Ariel University, since September 2026",
+    region: "temporal",
+    lights: "Language and memory",
     title: "Marketing communications coordinator",
     gives: "Daily practice in writing for a real audience and working with many people across an organisation.",
   },
@@ -51,10 +63,11 @@ export default function Path() {
 
           <ol className="mt-10 lg:mt-12">
             {steps.map((s, i) => (
-              <li key={s.title} className="grid grid-cols-[2.25rem_1fr] border-t border-rule py-6">
+              <li key={s.title} data-brain-region={s.region} className="grid grid-cols-[2.25rem_1fr] border-t border-rule py-6">
                 <span className="pt-0.5 text-[15px] tabular-nums text-select">{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <p className="text-[15px] text-graphite-soft">{s.where}</p>
+                  <p className="mt-1 text-[14px] text-accent-strong">Lights up: {s.lights}</p>
                   <h3 className="mt-1 text-[22px] leading-[1.2] font-semibold tracking-[-0.02em] text-graphite">{s.title}</h3>
                   <p className="mt-2 max-w-[48ch] text-[16px] leading-[1.55] text-graphite-soft">{s.gives}</p>
                 </div>
@@ -82,7 +95,7 @@ export default function Path() {
           <div className="sticky top-24 flex h-[calc(100vh-8rem)] flex-col">
             <div data-brain-stage className="min-h-0 flex-1" />
             <p className="mx-auto max-w-[46ch] pb-2 text-center text-[13px] leading-[1.5] text-graphite-soft">
-              Points from fsaverage, an average of real MRI brain scans. They gathered while you scrolled.
+              Points from fsaverage, an average of real MRI brain scans. A simplified map: each lobe leads certain functions, but thinking uses many regions together.
             </p>
           </div>
         </div>

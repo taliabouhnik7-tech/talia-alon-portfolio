@@ -46,7 +46,7 @@ export default function Hero() {
         </div>
       </div>
       {/* On desktop the photo spans exactly from the name to the buttons. */}
-      <div className="relative order-first aspect-[4/5] w-[132px] overflow-hidden rounded-[14px] bg-canvas sm:w-[168px] lg:order-none lg:mt-[9px] lg:aspect-auto lg:h-[calc(100%-9px)] lg:w-[280px]">
+      <div data-brain-head className="relative order-first aspect-[4/5] w-[132px] overflow-hidden rounded-[14px] bg-canvas sm:w-[168px] lg:order-none lg:mt-[9px] lg:aspect-auto lg:h-[calc(100%-9px)] lg:w-[280px]">
         <Image
           src="/images/talia.webp"
           alt="Talia Alon"

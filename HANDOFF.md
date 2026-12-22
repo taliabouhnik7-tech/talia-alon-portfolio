@@ -27,6 +27,11 @@ Stack: Next.js 16 App Router, React 19, Tailwind v4. Read AGENTS.md first.
 - All copy rewritten: first person, no em dashes, arrows or middle dots. Claims that the screens contradicted were removed (see open items).
 - Removed: "2 stakeholder interviews" stat, the "User research surfaced" line on Y, the Chef Coach "Design system" block (its border-radius claim contradicted the design).
 
+## Animation decisions (22 Dec 2026)
+- The Background brain timeline stays as the site's one signature animation. It was shortened from seven steps to five and the brain made larger and brighter. Talia tried and rejected: a cursor flock building the header, a "screen in four layers" section, and the brain shown inside her profile photo. Do not bring these back unless she asks. The experiments live on the branches layers-prototype and brain-ambient.
+- Her rule for motion: nothing may stand between a recruiter and the content. No animated header, no extra pinned sections.
+- Still open: the phone at the end of the timeline shows an invented app ("Hi Noa", "Algebra"). Replacing it with one of her real screens would be better; ask first.
+
 ## Open items
 Need Talia:
 - Her own role in each team project (Bubble, ALOORA, Tangled).

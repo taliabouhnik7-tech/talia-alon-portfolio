@@ -38,7 +38,7 @@ const steps: Step[] = [
     where: "Ben Gurion University",
     when: "2021 to 2024",
     title: "B.Sc. in Cognitive & Brain Sciences, minor in math",
-    body: "How people perceive, pay attention, remember and decide, and how to test a question honestly.",
+    body: "The foundations of biology, psychology, philosophy, physics, chemistry and math, studied together to understand the brain and behaviour.",
     design: "Fewer choices per screen, a clear visual hierarchy, and decisions backed by evidence rather than taste.",
     regions: ["frontal"],
     regionLabel: "Decisions: fewer choices, clearer hierarchy",

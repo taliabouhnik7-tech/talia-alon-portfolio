@@ -145,7 +145,7 @@ export default function BakeryPage() {
           change a colour, a text size or a whole seasonal section without waiting on a developer.
         </p>
         <div className="mt-8">
-          <PullQuote>Design it, ship it, watch what customers do, refine. That loop is what I want to bring to a team.</PullQuote>
+          <PullQuote>Design it, ship it, refine. That loop is what I want to bring to a team.</PullQuote>
         </div>
       </section>
     </CaseStudy>

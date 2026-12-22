@@ -65,3 +65,12 @@ her answers), and an outcome line per case study.
 `public/cv/Talia_Alon_CV.pdf` is now generated from `cv-source/cv.html` (print to A4 PDF from Chrome).
 Changed: bakery first with a live link, new profile, real Ariel University bullets, Bubble line.
 Teaching years (2020-2023 tutoring and PERACH, 2024-2025 Technoda) are confirmed by Talia. Do not state a total such as "five years"; the site says "several years".
+
+## Brain animation ending (22 Dec 2026)
+
+The timeline now ends on the real mobile home screen of the live bakery site
+(`public/images/background/bakery-mobile.webp`, captured 22 Dec 2026), fading in over a wireframe
+whose boxes match that screen. The invented learning app and the fake tap interaction are gone.
+The view zooms in as the phone forms. If the bakery home screen changes, recapture the image at
+486 x 992 and adjust the `UI` rects in `Background.tsx`.
+Home work section: one row per project, cover left, text right with a "View case study" link.

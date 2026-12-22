@@ -38,7 +38,7 @@ const steps: Step[] = [
     where: "Ben Gurion University",
     when: "2021 to 2024",
     title: "B.Sc. in Cognitive & Brain Sciences, minor in math",
-    body: "The foundations of biology, psychology, philosophy, physics, chemistry and math, studied together to understand the brain and behaviour.",
+    body: "",
     design: "Fewer choices per screen, a clear visual hierarchy, and decisions backed by evidence rather than taste.",
     regions: ["frontal"],
     regionLabel: "Decisions: fewer choices, clearer hierarchy",
@@ -888,7 +888,7 @@ export default function Background() {
                   <h3 className="mt-2 text-[26px] leading-[1.15] font-semibold tracking-[-0.02em] text-graphite sm:text-[30px]">
                     {step.title}
                   </h3>
-                  <p className="mt-4 max-w-[52ch] text-[17px] leading-[1.6] text-graphite-soft">{step.body}</p>
+                  {step.body && <p className="mt-4 max-w-[52ch] text-[17px] leading-[1.6] text-graphite-soft">{step.body}</p>}
                   {step.design && (
                     <div className="mt-6 max-w-[52ch] rounded-[10px] bg-canvas px-5 py-4">
                       <p className="text-[14px] font-medium text-graphite">In my design work</p>

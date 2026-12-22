@@ -17,7 +17,7 @@ export default function NextProject({ current }: { current: string }) {
           </span>
         </Link>
         <BackLink className="text-[15px] text-graphite-soft underline decoration-graphite/20 underline-offset-4 hover:text-graphite">
-          Back to all work
+          All work
         </BackLink>
       </div>
     </nav>

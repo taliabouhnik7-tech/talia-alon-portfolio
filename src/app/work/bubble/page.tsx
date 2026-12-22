@@ -37,7 +37,7 @@ export default function BubblePage() {
     >
       <Facts
         items={[
-          { label: "Team", value: "Four people. We split the screens between us. Mine include the intro after sign-up, where the bubble characters show you around the app." },
+          { label: "Team", value: "Four people. I worked on screens across the app. One flow that is entirely mine is the intro after sign-up, where the bubble characters show you around." },
           { label: "Platform", value: "Mobile app" },
           { label: "Tools", value: "Figma" },
           { label: "Process", value: "Survey, scenarios, feature priorities, wireframes, UI, prototype" },

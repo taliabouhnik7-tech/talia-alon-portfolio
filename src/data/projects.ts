@@ -15,7 +15,7 @@ export const projects: Project[] = [
     role: "Solo",
     category: "Ordering site and admin, live product",
     description:
-      "My own ordering site and admin. I designed it in Figma and took it live. Real customers order from it.",
+      "My own ordering site and admin. I designed the site in Figma and took it live. Real customers order from it.",
     image: "/images/work/bakery-cover.webp",
   },
   {

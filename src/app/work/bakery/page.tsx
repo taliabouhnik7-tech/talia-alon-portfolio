@@ -67,7 +67,7 @@ export default function BakeryPage() {
       meta="Solo, live product"
       title="Talia Alon Bakery"
       subtitle="Ordering site and admin system"
-      intro="My own home bakery. I designed the site and its admin in Figma, took it live, and customers order from it."
+      intro="My own home bakery. I designed the ordering site in Figma, built an admin for it, took it live, and customers order from it."
       cover={{ src: "/images/work/bakery-cover.webp", alt: "The Talia Alon Bakery site on a laptop", width: 2000, height: 1500 }}
     >
       <Facts
@@ -87,7 +87,7 @@ export default function BakeryPage() {
           change a price, a photo or a seasonal menu myself, without asking a developer.
         </p>
         <p className={prose}>
-          I designed the whole product in Figma, then directed its build with Claude Code into a live site. Every UX
+          I designed the ordering site in Figma, then directed its build with Claude Code into a live site. Every UX
           and visual decision on it is mine.
         </p>
         <p>
@@ -163,11 +163,11 @@ export default function BakeryPage() {
               doesn&apos;t work for a one-person business.
             </p>
             <p className={prose}>
-              I designed an admin with a live theme editor: colours, type and corner radius with a real-time preview,
-              a built-in check that flags any colour pairing failing WCAG contrast before it ships, and simple tools to
-              add sections to the home page without touching a file.
+              I am the admin&apos;s only user, so I skipped Figma and built it directly with Claude Code. It has a live
+              theme editor: colours, type and corner radius with a real-time preview, a built-in check that flags any
+              colour pairing failing WCAG contrast before it ships, and simple tools to add sections to the home page
+              without touching a file.
             </p>
-            <p className={prose}>The person using this screen runs a shop. She is not a developer.</p>
           </div>
           <figure>
             {/* eslint-disable-next-line @next/next/no-img-element */}

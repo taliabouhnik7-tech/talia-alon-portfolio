@@ -387,9 +387,12 @@ export default function Background() {
     const draw = (now: number, u: number) => {
       const { width: w, height: h } = canvas.getBoundingClientRect();
       ctx.clearRect(0, 0, w, h);
-      const s = Math.min(w / 610, h / 440);
-      const ox = (w - 610 * s) / 2;
-      const oy = (h - 440 * s) / 2;
+      const s0 = Math.min(w / 610, h / 440);
+      // As the brain turns into the phone, the view moves in so the real screen is large enough to read.
+      const zMax = Math.max(1, Math.min(1.5, (h * 0.96) / (PH * s0)));
+      const s = s0 * (1 + (zMax - 1) * ease(seg(morph, 0.08, 0.5)));
+      const ox = w / 2 - 305 * s;
+      const oy = h / 2 - 220 * s;
       const X = (x: number) => ox + x * s;
       const Y = (y: number) => oy + y * s;
       const px1 = Math.max(0.8, s); // a "pixel" that stays visible on small screens
@@ -629,25 +632,6 @@ export default function Background() {
         ctx.lineWidth = 1.5;
         ctx.stroke();
         ctx.restore();
-
-        if (w > 420) {
-          ctx.save();
-          ctx.globalAlpha = easeOut(seg(s3, 0.75, 1));
-          const notes: [number, string][] = [
-            [UI.pill[1] + 8, "One filled pill marks the category"],
-            [UI.rows[0][1] + 40, "Add to the order in one tap"],
-          ];
-          for (const [ny, label] of notes) {
-            ctx.strokeStyle = rgba(GLOW, 0.7);
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(X(PX + PW + 6), Y(ny));
-            ctx.lineTo(X(PX + PW + 22), Y(ny));
-            ctx.stroke();
-            txt(label, PX + PW + 28, ny, 10, 500, rgba(HOT, 1));
-          }
-          ctx.restore();
-        }
       }
 
       /* --- region names, beside their glowing points --- */

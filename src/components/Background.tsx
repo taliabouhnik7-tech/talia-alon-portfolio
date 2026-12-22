@@ -20,8 +20,6 @@ type RGB = [number, number, number];
 const GLOW: RGB = [93, 142, 255];
 const HOT: RGB = [168, 210, 255];
 const DIM: RGB = [112, 148, 228];
-const TEXT: RGB = [232, 236, 244];
-const SCREEN = "#0d1220";
 
 type Step = {
   where: string;
@@ -100,8 +98,7 @@ const VIEWS: Record<Region | "home", [number, number]> = {
 
 const STAGES = [
   { name: "Wireframe", text: "How people think, turned into what they use" },
-  { name: "Interface", text: "The wireframe becomes an interface" },
-  { name: "Interaction", text: "And the interface responds" },
+  { name: "Live product", text: "The wireframe becomes my bakery's ordering site" },
 ];
 
 /* ---------- geometry, computed once on the client ---------------------- */
@@ -122,13 +119,15 @@ type Geo = {
 // Phone, in the same 610 x 440 drawing space.
 const PX = 210, PY = 20, PW = 190, PH = 400, PR = 30;
 type R5 = [number, number, number, number, number];
+// The wireframe boxes sit where the real bakery screen has its header, banner,
+// active category pill and product cards, so the screenshot lands on top of them.
 const UI = {
-  header: [PX + 16, PY + 46, 92, 12, 4] as R5,
-  card: [PX + 14, PY + 72, PW - 28, 98, 16] as R5,
-  rows: [0, 1, 2].map((i) => [PX + 14, PY + 196 + i * 46, PW - 28, 38, 12] as R5),
-  button: [PX + 22, PY + PH - 60, PW - 44, 36, 18] as R5,
+  header: [PX + 150, PY + 7, 28, 8, 3] as R5,
+  card: [PX + 1, PY + 21, PW - 2, 80, 0] as R5,
+  pill: [PX + 163, PY + 142, 24, 16, 8] as R5,
+  rows: [0, 1, 2].map((i) => [PX + 7, PY + 186 + i * 56.5, PW - 14, 52, 6] as R5),
 };
-const wireRects: R5[] = [[PX, PY, PW, PH, PR], UI.header, UI.card, ...UI.rows, UI.button];
+const wireRects: R5[] = [[PX, PY, PW, PH, PR], UI.header, UI.card, UI.pill, ...UI.rows];
 
 function perimeterPoints(count: number) {
   const segs: [number, number, number, number][] = [];
@@ -259,6 +258,9 @@ export default function Background() {
     let yaw = VIEWS.home[0], pitch = VIEWS.home[1];
     let u = 0; // smoothed position along the path, in waypoints
     let morph = 0, form = 0;
+    // The real mobile home screen of the live bakery site, captured 22 Dec 2026.
+    const shot = new Image();
+    shot.src = "/images/background/bakery-mobile.webp";
     let lastActive = -2, lastStage = -2;
     let frame = 0, running = false;
     let prevT = performance.now();
@@ -347,7 +349,7 @@ export default function Background() {
 
       const target = clamp((vh * 0.7 - lastR.top) / Math.max(1, lastR.height - vh * 0.5));
       morph += (target - morph) * (reduce ? 1 : 1 - Math.exp(-dt * 7));
-      const st = morph < 0.02 ? -1 : morph < 0.42 ? 0 : morph < 0.74 ? 1 : 2;
+      const st = morph < 0.02 ? -1 : morph < 0.5 ? 0 : 1;
       if (st !== lastStage) {
         lastStage = st;
         setStage(st);
@@ -400,9 +402,8 @@ export default function Background() {
       };
       const t = now / 1000;
 
-      const s1 = seg(morph, 0, 0.34); // points flow into the wireframe
-      const s3 = seg(morph, 0.4, 0.72); // wireframe -> interface
-      const s4 = seg(morph, 0.74, 1); // interaction
+      const s1 = seg(morph, 0, 0.42); // points flow into the wireframe
+      const s3 = seg(morph, 0.5, 0.92); // wireframe -> the real screen
       // the brain stays whole until its points are already on their way
       const brainA = 1 - ease(seg(s1, 0.25, 0.7));
 
@@ -605,102 +606,36 @@ export default function Background() {
         ctx.restore();
       }
 
-      /* --- interface --- */
+      /* --- the real screen, wiping in over the wireframe --- */
       if (s3 > 0.001) {
-        const part = (k: number) => easeOut(clamp(s3 * 1.8 - k * 0.8));
+        const a3 = easeOut(clamp(s3 * 1.6));
+        if (shot.complete && shot.naturalWidth) {
+          ctx.save();
+          ctx.shadowColor = rgba(GLOW, 0.35 * a3);
+          ctx.shadowBlur = 40 * s;
+          roundRect(X(PX), Y(PY), PW * s, PH * s, PR * s);
+          ctx.clip();
+          ctx.beginPath();
+          ctx.rect(X(PX), Y(PY), PW * s, PH * s * ease(clamp(s3 * 1.25)));
+          ctx.clip();
+          ctx.imageSmoothingQuality = "high";
+          ctx.drawImage(shot, X(PX), Y(PY), PW * s, PH * s);
+          ctx.restore();
+        }
         ctx.save();
-        ctx.globalAlpha = part(0);
-        ctx.shadowColor = rgba(GLOW, 0.35);
-        ctx.shadowBlur = 40 * s;
+        ctx.globalAlpha = a3;
         roundRect(X(PX), Y(PY), PW * s, PH * s, PR * s);
-        ctx.fillStyle = SCREEN;
-        ctx.fill();
-        ctx.shadowColor = "transparent";
-        ctx.strokeStyle = "rgba(255,255,255,0.16)";
-        ctx.lineWidth = 1;
+        ctx.strokeStyle = "rgba(255,255,255,0.28)";
+        ctx.lineWidth = 1.5;
         ctx.stroke();
-        roundRect(X(PX + PW / 2 - 30), Y(PY + 10), 60 * s, 16 * s, 8 * s);
-        ctx.fillStyle = "#000";
-        ctx.fill();
-        txt("9:41", PX + 26, PY + 18, 9, 600, rgba(TEXT, 1));
-        txt("Hi Noa", PX + 16, PY + 40, 9.5, 400, rgba(TEXT, 0.55));
-        txt("Keep going", PX + 16, PY + 56, 15, 600, rgba(TEXT, 1));
-
-        const cA = part(0.15);
-        ctx.globalAlpha = cA;
-        const [kx, ky, kw, kh, kr] = UI.card;
-        const lift = (1 - cA) * 8;
-        roundRect(X(kx), Y(ky + lift), kw * s, kh * s, kr * s);
-        ctx.fillStyle = rgba(GLOW, 1);
-        ctx.fill();
-        txt("Algebra, unit 4", kx + 14, ky + lift + 18, 8.5, 400, "rgba(255,255,255,0.78)");
-        txt("Linear equations", kx + 14, ky + lift + 36, 14, 600, "#ffffff");
-        const prog = 0.6 + 0.08 * ease(seg(s4, 0.55, 0.85));
-        txt(`${Math.round(prog * 100)}% complete`, kx + 14, ky + lift + 66, 8.5, 400, "rgba(255,255,255,0.85)");
-        roundRect(X(kx + 14), Y(ky + lift + 78), 100 * s, 4 * s, 2 * s);
-        ctx.fillStyle = "rgba(255,255,255,0.3)";
-        ctx.fill();
-        roundRect(X(kx + 14), Y(ky + lift + 78), 100 * prog * s, 4 * s, 2 * s);
-        ctx.fillStyle = "#ffffff";
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(X(kx + kw - 30), Y(ky + lift + kh - 30), 16 * s, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.beginPath();
-        const px0 = X(kx + kw - 33), py0 = Y(ky + lift + kh - 30);
-        ctx.moveTo(px0, py0 - 6 * s);
-        ctx.lineTo(px0 + 9 * s, py0);
-        ctx.lineTo(px0, py0 + 6 * s);
-        ctx.closePath();
-        ctx.fillStyle = rgba(GLOW, 1);
-        ctx.fill();
-
-        ctx.globalAlpha = part(0.3);
-        txt("This week", PX + 16, PY + 184, 10.5, 600, rgba(TEXT, 1));
-        txt("See all", PX + PW - 16, PY + 184, 9, 400, rgba(TEXT, 0.5), "right");
-        const tiles: [RGB, string, string, string][] = [
-          [GLOW, "y=x", "Graphing lines", "6 lessons, due Thursday"],
-          [[240, 170, 80], "?", "Word problems", "4 lessons, due Sunday"],
-          [[80, 200, 130], "✓", "Quiz: equations", "15 minutes"],
-        ];
-        UI.rows.forEach(([x, y, rw, rh, r], i) => {
-          ctx.globalAlpha = part(0.35 + i * 0.08);
-          const dx = (1 - ctx.globalAlpha) * 10;
-          roundRect(X(x + dx), Y(y), rw * s, rh * s, r * s);
-          ctx.fillStyle = "#151c2b";
-          ctx.fill();
-          ctx.strokeStyle = "rgba(255,255,255,0.06)";
-          ctx.lineWidth = 1;
-          ctx.stroke();
-          roundRect(X(x + dx + 8), Y(y + 7.5), 23 * s, 23 * s, 7 * s);
-          ctx.fillStyle = rgba(tiles[i][0], 0.18);
-          ctx.fill();
-          txt(tiles[i][1], x + dx + 20, y + 19.5, 8, 600, rgba(tiles[i][0], 1), "center");
-          txt(tiles[i][2], x + dx + 40, y + 14, 10, 600, rgba(TEXT, 1));
-          txt(tiles[i][3], x + dx + 40, y + 26, 8, 400, rgba(TEXT, 0.5));
-        });
-
-        const [bx, by, bw, bh, br] = UI.button;
-        const press = Math.sin(Math.PI * seg(s4, 0.45, 0.62));
-        const sc = 1 - 0.04 * press;
-        ctx.globalAlpha = part(0.6);
-        const done = s4 > 0.6;
-        roundRect(X(bx + (bw * (1 - sc)) / 2), Y(by + (bh * (1 - sc)) / 2), bw * sc * s, bh * sc * s, br * s);
-        ctx.fillStyle = rgba(TEXT, 1);
-        ctx.fill();
-        txt(done ? "Continue lesson" : "Start lesson", bx + bw / 2, by + bh / 2 + 0.5, 10.5, 600, SCREEN, "center");
-        roundRect(X(PX + PW / 2 - 34), Y(PY + PH - 12), 68 * s, 3.5 * s, 2 * s);
-        ctx.fillStyle = rgba(TEXT, 0.8);
-        ctx.fill();
         ctx.restore();
 
-        if (s4 < 0.3 && w > 420) {
+        if (w > 420) {
           ctx.save();
-          ctx.globalAlpha = part(0.7) * (1 - s4 / 0.3);
+          ctx.globalAlpha = easeOut(seg(s3, 0.75, 1));
           const notes: [number, string][] = [
-            [ky + kh / 2, "Primary task first"],
-            [UI.rows[1][1] + 20, "Scannable list, big tap targets"],
-            [by + bh / 2, "One clear next step"],
+            [UI.pill[1] + 8, "One filled pill marks the category"],
+            [UI.rows[0][1] + 40, "Add to the order in one tap"],
           ];
           for (const [ny, label] of notes) {
             ctx.strokeStyle = rgba(GLOW, 0.7);
@@ -737,70 +672,6 @@ export default function Background() {
           ctx.fillStyle = rgba(HOT, 1);
           ctx.fillText(name, hx, ly + 0.5);
           ctx.globalAlpha = 1;
-        }
-      }
-
-      /* --- a tap, then confirmation --- */
-      if (s4 > 0.001) {
-        const [bx, by, bw, bh] = UI.button;
-        const tx = bx + bw * 0.62, ty = by + bh * 0.6;
-        const travel = ease(seg(s4, 0, 0.45));
-        const sx0 = PX + PW + 70, sy0 = PY + PH + 30;
-        const cx = sx0 + (tx - sx0) * travel + Math.sin(travel * Math.PI) * -18;
-        const cy = sy0 + (ty - sy0) * travel;
-        const curA = Math.min(seg(s4, 0, 0.12), 1 - seg(s4, 0.85, 1));
-        const rp = seg(s4, 0.48, 0.78);
-        if (rp > 0 && rp < 1) {
-          ctx.save();
-          roundRect(X(bx), Y(by), bw * s, bh * s, 19 * s);
-          ctx.clip();
-          ctx.fillStyle = rgba(GLOW, 0.35 * (1 - rp));
-          ctx.beginPath();
-          ctx.arc(X(tx), Y(ty), (6 + rp * 40) * s, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-        if (curA > 0.01) {
-          ctx.save();
-          ctx.globalAlpha = curA;
-          ctx.translate(X(cx), Y(cy));
-          const kk = s * 1.1 * (1 - 0.12 * Math.sin(Math.PI * seg(s4, 0.45, 0.62)));
-          ctx.scale(kk, kk);
-          ctx.beginPath();
-          ctx.moveTo(0, 0);
-          ctx.lineTo(0, 17);
-          ctx.lineTo(4.5, 13);
-          ctx.lineTo(8, 20);
-          ctx.lineTo(10.5, 19);
-          ctx.lineTo(7, 12);
-          ctx.lineTo(12.5, 12);
-          ctx.closePath();
-          ctx.fillStyle = "#ffffff";
-          ctx.fill();
-          ctx.strokeStyle = SCREEN;
-          ctx.lineWidth = 1.4;
-          ctx.stroke();
-          ctx.restore();
-        }
-        const ta = easeOut(seg(s4, 0.62, 0.8));
-        if (ta > 0) {
-          ctx.save();
-          ctx.globalAlpha = ta;
-          const ty0 = PY + 12 - (1 - ta) * 14;
-          ctx.shadowColor = "rgba(0,0,0,0.5)";
-          ctx.shadowBlur = 14 * s;
-          ctx.shadowOffsetY = 4 * s;
-          roundRect(X(PX + 14), Y(ty0), (PW - 28) * s, 30 * s, 10 * s);
-          ctx.fillStyle = rgba(TEXT, 1);
-          ctx.fill();
-          ctx.shadowColor = "transparent";
-          ctx.beginPath();
-          ctx.arc(X(PX + 30), Y(ty0 + 15), 6 * s, 0, Math.PI * 2);
-          ctx.fillStyle = "#2f9e5b";
-          ctx.fill();
-          txt("✓", PX + 30, ty0 + 15.5, 7, 700, "#ffffff", "center");
-          txt("Lesson started", PX + 42, ty0 + 15, 9.5, 500, SCREEN);
-          ctx.restore();
         }
       }
     };
@@ -876,7 +747,7 @@ export default function Background() {
                   stepRefs.current[i] = el;
                 }}
                 className={`border-rule ${i ? "border-t" : ""} ${
-                  isLast ? "min-h-[105vh] py-10 lg:min-h-[118vh] lg:py-12" : "flex flex-col justify-center py-10 lg:min-h-[46vh] lg:py-10"
+                  isLast ? "min-h-[80vh] py-10 lg:min-h-[88vh] lg:py-12" : "flex flex-col justify-center py-8 lg:min-h-[36vh] lg:py-8"
                 } transition-opacity duration-500 ${active === i || (active === -1 && i === 0) ? "opacity-100" : "lg:opacity-70"}`}
               >
                 <div className={isLast ? "lg:sticky lg:top-[38vh]" : ""}>

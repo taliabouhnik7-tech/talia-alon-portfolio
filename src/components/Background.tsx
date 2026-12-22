@@ -685,7 +685,7 @@ export default function Background() {
         </p>
       </div>
 
-      <div className="mx-auto grid max-w-[1200px] gap-x-16 px-5 sm:px-8 lg:grid-cols-[1.05fr_1fr]">
+      <div className="mx-auto grid max-w-[1200px] gap-x-16 px-5 pb-4 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:pb-20">
         <div className="sticky top-16 z-10 -mx-5 border-b border-rule bg-frame/90 px-5 py-3 backdrop-blur-md sm:-mx-8 sm:px-8 lg:top-24 lg:mx-0 lg:h-[calc(100vh-8rem)] lg:border-0 lg:bg-transparent lg:px-0 lg:py-0 lg:backdrop-blur-none">
           <div className="flex h-[32vh] flex-col lg:h-full lg:justify-center">
             <canvas ref={canvasRef} aria-hidden className="h-full w-full font-sans lg:h-[86%]" />
@@ -712,7 +712,7 @@ export default function Background() {
           </div>
         </div>
 
-        <ol data-timeline className="pb-20 sm:pb-28">
+        <ol data-timeline className="pb-16 sm:pb-20 lg:pb-8">
           {steps.map((step, i) => {
             const isLast = i === steps.length - 1;
             return (

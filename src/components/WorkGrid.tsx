@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import ProjectCard from "@/components/ProjectCard";
-import { projects } from "@/data/projects";
+import { projects, FEATURED, MORE_ORDER } from "@/data/projects";
 
 const filters = [
   { id: "all", label: "All" },
@@ -11,11 +11,6 @@ const filters = [
 ] as const;
 
 type FilterId = (typeof filters)[number]["id"];
-
-// The four deepest case studies lead; the rest follow as more work.
-const FEATURED = ["bakery", "audiocodes", "y-platform", "chef-coach"];
-// In More projects, the ones Talia is proudest of take the first row.
-const MORE_ORDER = ["bubble", "aloora", "omaka", "spark", "heichal-etzion", "tangled"];
 
 export default function WorkGrid() {
   const [filter, setFilter] = useState<FilterId>("all");
@@ -32,14 +27,14 @@ export default function WorkGrid() {
           Selected work
         </h2>
 
-        <div role="tablist" aria-label="Filter projects" className="inline-flex self-start rounded-full bg-canvas p-1 sm:self-auto">
+        <div role="group" aria-label="Filter projects" className="inline-flex self-start rounded-full bg-canvas p-1 sm:self-auto">
           {filters.map((f) => (
             <button
               key={f.id}
-              role="tab"
-              aria-selected={filter === f.id}
+              type="button"
+              aria-pressed={filter === f.id}
               onClick={() => setFilter(f.id)}
-              className={`rounded-full px-4 py-1.5 text-[15px] transition-colors ${
+              className={`min-h-9 rounded-full px-4 py-1.5 text-[15px] transition-colors ${
                 filter === f.id ? "bg-rule font-medium text-graphite" : "text-graphite-soft hover:text-graphite"
               }`}
             >

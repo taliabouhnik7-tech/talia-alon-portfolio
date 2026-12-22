@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Nav from "@/components/Nav";
-import ContactFooter from "@/components/ContactFooter";
-import CaseStudyHeader from "@/components/case-study/CaseStudyHeader";
-import MockupCover from "@/components/case-study/MockupCover";
+import CaseStudy, { prose } from "@/components/case-study/CaseStudy";
+import Facts from "@/components/case-study/Facts";
+import ProblemDecision from "@/components/case-study/ProblemDecision";
 import PullQuote from "@/components/case-study/PullQuote";
 import Kicker from "@/components/Kicker";
 import Image from "next/image";
@@ -10,7 +9,7 @@ import Image from "next/image";
 export const metadata: Metadata = {
   title: "Talia Alon Bakery | Talia Alon",
   description:
-    "A live, deployed ordering site and admin system for a home bakery. Designed end to end in Figma, then directed into production.",
+    "A live ordering site and admin for my home bakery. I designed it in Figma and took it into production.",
 };
 
 type Moment = {
@@ -30,7 +29,7 @@ const moments: Moment[] = [
       "The category switcher was a filled, pill-shaped toggle. Natural on a phone, but once the layout opened up to desktop width, it read as an app control sitting inside a website.",
     decision:
       "Kept the filled pill on mobile. On desktop, gave it an outlined treatment that matches the site's other buttons, with a filled state only when a category is active.",
-    why: "The two versions needed to feel like the same product, not identical controls. Each one native to how people actually tap or click at that size.",
+    why: "The two versions need to feel like one product, not look identical. Each fits how people tap or click at that size.",
     shot: { src: "/images/work/bakery/tabs.webp", w: 448, h: 190, alt: "Mobile category switcher with the active category filled in", caption: "On mobile, the filled pill marks the active category." },
   },
   {
@@ -60,173 +59,94 @@ const moments: Moment[] = [
       "A full-width +/- stepper worked well as an 'add to cart' action, but felt oversized and out of place once a product already had a quantity attached, especially inside the compact cart list.",
     decision:
       "Designed a two-state control: a small, quiet count badge at rest, which expands into a compact +/- stepper on demand and collapses again once you're done.",
-    why: "The interaction only earns visual prominence at the moment someone is actually using it. The rest of the time, it should read as information, not an invitation to act.",
+    why: "The control should only be prominent while someone is using it. The rest of the time it is information, not an invitation to act.",
     shot: { src: "/images/work/bakery/stepper.webp", w: 448, h: 273, alt: "A product with an open quantity stepper above a product with an Add to cart button", caption: "Top: the stepper in use. Below: the resting state." },
   },
   {
     number: "05",
-    title: "An admin built for the person who'd actually use it",
+    title: "An admin built for the person who runs the shop",
     problem:
-      "Every price update, new photo, or seasonal promotion would otherwise mean editing code, which is unworkable for a one-person business with no engineering background.",
+      "Without an admin, every price update, new photo or seasonal promotion would mean editing code. That doesn't work for a one-person business.",
     decision:
       "Designed an admin dashboard with a live theme editor (colors, type and spacing with a real-time preview), plus a built-in check that flags any color pairing failing WCAG contrast before it ships, and simple tools to add curated homepage sections without touching a file.",
-    why: "The real 'user' of this screen is a business owner on a busy Tuesday, not a developer in a demo. The design had to hold up under that, not just look good in a walkthrough.",
+    why: "The user of this screen is a business owner on a busy Tuesday, not a developer in a demo. The design has to hold up for her.",
   },
 ];
 
 export default function BakeryPage() {
   return (
-    <>
-      <Nav />
-      <main className="flex-1">
-        <CaseStudyHeader
-          kicker="Case Study · Solo · Personal Business · Live Product"
-          title="Talia Alon Bakery — ordering site & admin system"
-          context="My own home bakery. I designed the site and the admin, took it live, and customers order from it."
-        />
+    <CaseStudy
+      slug="bakery"
+      meta="Solo, live product"
+      title="Talia Alon Bakery"
+      subtitle="Ordering site and admin system"
+      intro="My own home bakery. I designed the site and its admin in Figma, took it live, and customers order from it."
+      cover={{ src: "/images/work/bakery-cover.webp", alt: "The Talia Alon Bakery site on a laptop", width: 2000, height: 1500 }}
+    >
+      <Facts
+        items={[
+          { label: "Role", value: "Design and product direction, solo" },
+          { label: "Scope", value: "Public ordering site and private admin" },
+          { label: "Tools", value: "Figma, Claude Code, Supabase, Vercel" },
+          { label: "Timeline", value: "2026, ongoing" },
+        ]}
+      />
 
-        <div className="mx-auto max-w-4xl space-y-14 px-5 py-12 sm:px-8 sm:py-16">
-          <MockupCover
-            src="/images/work/bakery-cover.webp"
-            alt="Talia Alon Bakery site shown on a laptop mockup"
-            priority
-          />
-
-          <dl className="grid grid-cols-1 gap-x-8 gap-y-3 border-y border-border py-6 text-sm sm:grid-cols-2">
-            <div className="flex gap-2">
-              <dt className="font-semibold text-ink">Role:</dt>
-              <dd className="text-ink-secondary">
-                End-to-end design &amp; product direction
-              </dd>
-            </div>
-            <div className="flex gap-2">
-              <dt className="font-semibold text-ink">Scope:</dt>
-              <dd className="text-ink-secondary">
-                Public ordering site + private admin
-              </dd>
-            </div>
-            <div className="flex gap-2">
-              <dt className="font-semibold text-ink">Tools:</dt>
-              <dd className="text-ink-secondary">
-                Figma, Claude Code, Supabase, Vercel
-              </dd>
-            </div>
-            <div className="flex gap-2">
-              <dt className="font-semibold text-ink">Timeline:</dt>
-              <dd className="text-ink-secondary">2026, ongoing</dd>
-            </div>
-          </dl>
-
-          <section className="space-y-5 text-base leading-relaxed text-ink-secondary sm:text-lg">
-            <p>
-              The brief was my own. I run a home bakery under my own name,
-              and I needed an ordering flow simple enough for a customer to
-              use in under a minute: browse, add to an order, send it to me
-              on WhatsApp. No payment processing to manage. I also
-              needed to run the business day to day without asking a
-              developer for every price change, new photo, or seasonal
-              menu.
-            </p>
-            <p>
-              So I designed the full product in Figma, then directed its
-              build into a live, deployed site, making every UX and visual
-              decision along the way, from the first wireframe to the shade
-              of a hover state.
-            </p>
-          </section>
-
+      <section className="space-y-5">
+        <p className={prose}>
+          I run a home bakery under my own name. I needed an ordering flow a customer can finish in under a minute:
+          browse, add to an order, send it to me on WhatsApp, with no payment processing to manage. I also needed to
+          change a price, a photo or a seasonal menu myself, without asking a developer.
+        </p>
+        <p className={prose}>
+          I designed the whole product in Figma, then directed its build with Claude Code into a live site. Every UX
+          and visual decision on it is mine.
+        </p>
+        <p>
           <a
             href="https://talia-alon-bakery-5xt7.vercel.app"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex flex-col gap-1 rounded-[12px] border border-accent/40 bg-accent/[0.06] px-6 py-5 transition-colors hover:border-accent hover:bg-accent/[0.1] sm:flex-row sm:items-center sm:justify-between"
+            className="inline-block rounded-full bg-graphite px-5 py-2.5 text-[15px] font-medium text-frame transition-colors hover:bg-white"
           >
-            <span>
-              <span className="block text-[15px] font-semibold text-accent">
-                See it running
-              </span>
-              <span className="block text-sm text-ink-secondary">
-                talia-alon-bakery-5xt7.vercel.app
-              </span>
-            </span>
-            <span className="text-[15px] font-medium text-accent">Open site</span>
+            Open the live site
           </a>
+        </p>
+      </section>
 
-          <section>
-          <Kicker>Five design decisions</Kicker>
-          <div className="space-y-4">
-            {moments.map((moment) => (
-              <div
-                key={moment.number}
-                className="rounded-[12px] bg-canvas p-6 sm:p-8"
-              >
-                <div className={moment.shot ? "grid gap-6 md:grid-cols-[1fr_260px] md:gap-8" : undefined}>
-                <div>
-                  <p className="text-[15px] font-medium tabular-nums text-accent">
-                    {moment.number}
-                  </p>
-                  <h3 className="mt-2 text-2xl font-semibold tracking-[-0.02em] text-ink">
-                    {moment.title}
-                  </h3>
-                  <div className="mt-5 space-y-4 text-sm leading-relaxed sm:text-base">
-                    <p>
-                      <span className="font-semibold text-ink">
-                        Problem:{" "}
-                      </span>
-                      <span className="text-ink-secondary">
-                        {moment.problem}
-                      </span>
-                    </p>
-                    <p>
-                      <span className="font-semibold text-ink">
-                        Decision:{" "}
-                      </span>
-                      <span className="text-ink-secondary">
-                        {moment.decision}
-                      </span>
-                    </p>
-                    <p>
-                      <span className="font-semibold text-ink">Why: </span>
-                      <span className="text-ink-secondary">{moment.why}</span>
-                    </p>
-                  </div>
-                </div>
-                {moment.shot ? (
-                  <figure className="self-start">
-                    <Image
-                      src={moment.shot.src}
-                      width={moment.shot.w}
-                      height={moment.shot.h}
-                      alt={moment.shot.alt}
-                      sizes="260px"
-                      className="block h-auto w-full max-w-[300px] rounded-[10px] border border-border"
-                    />
-                    <figcaption className="mt-2 text-sm leading-snug text-ink-secondary">
-                      {moment.shot.caption}
-                    </figcaption>
-                  </figure>
-                ) : null}
-                </div>
-              </div>
-            ))}
-          </div>
-          </section>
-
-          <section>
-            <Kicker>Why</Kicker>
-            <PullQuote tone="brass">
-              The site is live and taking real orders. Because the product
-              and the admin share one design-token system, I can keep
-              refining the visual language (a color, a spacing scale, a
-              whole seasonal section) without waiting on a developer for
-              each change. That loop, design → ship → observe → refine, is
-              the part of this project I&apos;d want to bring into any team
-              I join.
-            </PullQuote>
-          </section>
+      <section>
+        <Kicker>Five design decisions</Kicker>
+        <div className="space-y-10">
+          {moments.map((m) => (
+            <ProblemDecision key={m.number} title={m.title} problem={m.problem} decision={m.decision} why={m.why}>
+              {m.shot ? (
+                <figure className="md:ml-[calc(5/13*100%+1.55rem)]">
+                  <Image
+                    src={m.shot.src}
+                    width={m.shot.w}
+                    height={m.shot.h}
+                    alt={m.shot.alt}
+                    sizes="300px"
+                    className="block h-auto w-full max-w-[300px] rounded-[10px] ring-1 ring-rule"
+                  />
+                  <figcaption className="mt-2 text-[15px] leading-snug text-graphite-soft">{m.shot.caption}</figcaption>
+                </figure>
+              ) : null}
+            </ProblemDecision>
+          ))}
         </div>
-      </main>
-      <ContactFooter />
-    </>
+      </section>
+
+      <section>
+        <Kicker>What I took from it</Kicker>
+        <p className={prose}>
+          The site is live and takes real orders. The site and the admin share one set of design tokens, so I can
+          change a colour, a spacing scale or a whole seasonal section without waiting on a developer.
+        </p>
+        <div className="mt-8">
+          <PullQuote>Design it, ship it, watch what customers do, refine. That loop is what I want to bring to a team.</PullQuote>
+        </div>
+      </section>
+    </CaseStudy>
   );
 }

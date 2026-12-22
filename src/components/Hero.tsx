@@ -16,19 +16,21 @@ export default function Hero() {
 
         <div className="max-w-[56ch]">
           <p className="text-[18px] leading-[1.6] text-graphite-soft">
-            Cognitive science graduate and former math tutor. I research how people think, design
-            for it, and when a project needs it, take it all the way to a live product.
+            I studied how people think (B.Sc. in Cognitive and Brain Sciences), taught math and
+            science for five years, and now design digital products. One of them is live and
+            takes real orders.
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <p className="mt-3 text-[16px] leading-[1.6] text-graphite-soft">Based in Hadera, Israel.</p>
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
             <a
               href="#work"
-              className="rounded-full bg-graphite px-5 py-2.5 text-[15px] font-medium text-frame transition-colors hover:bg-white"
+              className="col-span-2 rounded-full bg-graphite px-5 py-3 text-center text-[15px] font-medium text-frame transition-colors hover:bg-white sm:py-2.5"
             >
               See my work
             </a>
             <a
               href="mailto:taliabouhnik7@gmail.com"
-              className="rounded-full border border-graphite/20 px-5 py-2.5 text-[15px] font-medium text-graphite transition-colors hover:border-graphite"
+              className="rounded-full border border-graphite/25 px-5 py-3 text-center text-[15px] font-medium text-graphite transition-colors hover:border-graphite sm:py-2.5"
             >
               Email me
             </a>
@@ -36,7 +38,7 @@ export default function Hero() {
               href="/cv/Talia_Alon_CV.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full border border-graphite/20 px-5 py-2.5 text-[15px] font-medium text-graphite transition-colors hover:border-graphite"
+              className="rounded-full border border-graphite/25 px-5 py-3 text-center text-[15px] font-medium text-graphite transition-colors hover:border-graphite sm:py-2.5"
             >
               Download CV
             </a>

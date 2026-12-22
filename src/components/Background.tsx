@@ -36,7 +36,7 @@ type Step = {
 const steps: Step[] = [
   {
     where: "Ben Gurion University",
-    when: "2021–2024",
+    when: "2021 to 2024",
     title: "B.Sc. in Cognitive & Brain Sciences, minor in math",
     body: "How people perceive, pay attention, remember and decide, and the research methods behind it: ask a clear question, test it, read the data honestly.",
     design: "Fewer choices per screen, a clear visual hierarchy, and decisions backed by evidence rather than taste.",
@@ -45,7 +45,7 @@ const steps: Step[] = [
   },
   {
     where: "STEM instruction and private tutoring",
-    when: "2020–2025",
+    when: "2020 to 2025",
     title: "Teaching math and science",
     body: "Math tutoring for children and teens, on my own and through the PERACH project, then teaching STEM at Technoda.",
     design: "I bring the same habit to user research: listen longer, find the real question, then design.",
@@ -54,7 +54,7 @@ const steps: Step[] = [
   },
   {
     where: "HackerU",
-    when: "2025–2026",
+    when: "2025 to 2026",
     title: "UX/UI design program",
     body: "The full process on solo and team projects: research, personas, user flows, information architecture, wireframes, UI and prototypes.",
     design: "A process I still follow on every project, so nothing gets designed before it's understood.",
@@ -74,7 +74,7 @@ const steps: Step[] = [
     where: "Talia Alon Bakery",
     title: "Designed and launched my own product",
     body: "An ordering site and admin system for my home bakery. It's live, and real customers order from it.",
-    design: "Taking a design all the way to a live product showed me what holds up once real customers use it.",
+    design: "Shipping my own design showed me which decisions hold up once real customers use them, and which only looked good in Figma.",
     regions: ["occipital"],
     regionLabel: "Vision: what people see first",
   },
@@ -90,7 +90,7 @@ const steps: Step[] = [
   {
     where: "Now",
     title: "Looking for my next team",
-    body: "Open to UX/UI roles at product companies and UX consultancies.",
+    body: "I'm looking for a UX/UI role at a product company or a UX consultancy.",
     design: "",
     regions: [],
     regionLabel: "How people think, turned into what they use",
@@ -447,6 +447,7 @@ export default function Background() {
         const x = g.dx[i] + (g.x[i] - g.dx[i]) * fi;
         const y = g.dy[i] + (g.y[i] - g.dy[i]) * fi;
         const z = g.dz[i] + (g.z[i] - g.dz[i]) * fi;
+        // eslint-disable-next-line prefer-const
         let [qx, qy, d] = project(x, y, z);
         let e = 0;
         if (s1 > 0) {
@@ -854,7 +855,7 @@ export default function Background() {
               <p className="text-center text-[15px] text-graphite-soft" aria-live="polite">
                 {caption}
               </p>
-              <p className="hidden text-center text-[12px] text-graphite-soft/70 lg:block">
+              <p className="hidden max-w-[62ch] text-center text-[13px] leading-[1.5] text-graphite-soft lg:block">
                 Points from fsaverage, an average of real MRI brain scans. A simplified map: each lobe leads certain functions, but thinking uses many regions together.
               </p>
               <ol className={`flex gap-1.5 transition-opacity duration-500 ${stage >= 0 ? "opacity-100" : "opacity-0"}`} aria-hidden>
@@ -884,13 +885,13 @@ export default function Background() {
                 }}
                 className={`border-rule ${i ? "border-t" : ""} ${
                   isLast ? "min-h-[150vh] py-12 lg:min-h-[170vh] lg:py-16" : "flex flex-col justify-center py-12 lg:min-h-[64vh] lg:py-16"
-                } transition-opacity duration-500 ${active === i || (active === -1 && i === 0) ? "opacity-100" : "lg:opacity-40"}`}
+                } transition-opacity duration-500 ${active === i || (active === -1 && i === 0) ? "opacity-100" : "lg:opacity-70"}`}
               >
                 <div className={isLast ? "lg:sticky lg:top-[38vh]" : ""}>
                   <p className="text-[15px] text-graphite-soft">
                     <span className="mr-3 tabular-nums text-select">{String(i + 1).padStart(2, "0")}</span>
                     {step.where}
-                    {step.when ? <span className="text-graphite-soft/70">, {step.when}</span> : null}
+                    {step.when ? <span>, {step.when}</span> : null}
                   </p>
                   <h3 className="mt-2 text-[26px] leading-[1.15] font-semibold tracking-[-0.02em] text-graphite sm:text-[30px]">
                     {step.title}

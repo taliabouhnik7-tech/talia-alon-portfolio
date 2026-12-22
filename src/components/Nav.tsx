@@ -15,7 +15,7 @@ export default function Nav() {
           </li>
           <li>
             <Link href="/#about" className="transition-colors hover:text-graphite">
-              About
+              Background
             </Link>
           </li>
           <li>

@@ -1,129 +1,81 @@
 import type { Metadata } from "next";
-import Nav from "@/components/Nav";
-import ContactFooter from "@/components/ContactFooter";
-import CaseStudyHeader from "@/components/case-study/CaseStudyHeader";
-import MockupCover from "@/components/case-study/MockupCover";
+import CaseStudy, { prose } from "@/components/case-study/CaseStudy";
+import Facts from "@/components/case-study/Facts";
 import FigmaEmbed from "@/components/case-study/FigmaEmbed";
-import FactGrid from "@/components/case-study/FactGrid";
 import Kicker from "@/components/Kicker";
+import Shot from "@/components/case-study/Shot";
 import StatGrid from "@/components/case-study/StatGrid";
 
 export const metadata: Metadata = {
   title: "AudioCodes Meeting Insights | Talia Alon",
   description:
-    "Stakeholder research and an information-architecture redesign of an enterprise meeting-insights product's main screen.",
+    "A redesign of the main screen of AudioCodes Meeting Insights, based on interviews with two people who build the product.",
 };
 
 export default function AudioCodesPage() {
   return (
-    <>
-      <Nav />
-      <main className="flex-1">
-        <CaseStudyHeader
-          kicker="Case Study · Solo · Enterprise SaaS Redesign"
-          title="AudioCodes Meeting Insights"
-          context="A redesign of an existing product, based on interviews with two people who build it: its UI lead and a frontend developer."
-        />
+    <CaseStudy
+      slug="audiocodes"
+      meta="Solo, enterprise SaaS redesign"
+      title="AudioCodes Meeting Insights"
+      intro="A redesign of the main screen of an existing product. I interviewed two people who build it, its UI lead and a frontend developer, and redesigned the Summary and Transcription views."
+      cover={{ src: "/images/work/audiocodes-cover.webp", alt: "The redesigned Meeting Insights screen on a laptop", width: 1600, height: 1200 }}
+    >
+      <Facts
+        items={[
+          { label: "Role", value: "Research through UI, solo" },
+          { label: "Scope", value: "Summary and Transcription views" },
+          { label: "Platform", value: "Enterprise desktop web app, English UI" },
+          { label: "Tools", value: "Figma" },
+        ]}
+      />
 
-        <div className="mx-auto max-w-4xl space-y-14 px-5 py-12 sm:px-8 sm:py-16">
-          <MockupCover
-            src="/images/work/audiocodes-cover.png"
-            alt="AudioCodes Meeting Insights shown on a laptop mockup"
-            priority
+      <section>
+        <Kicker>The problem</Kicker>
+        <p className={prose}>
+          Meeting Insights records a meeting and gives you its summary and transcript. On the original screen the
+          recording, the speaker timeline, three tabs and a large AI warning all competed for attention, and the
+          warning pushed the content people came for down the page.
+        </p>
+        <div className="mt-8">
+          <StatGrid
+            stats={[
+              { value: "18 to 4", label: "Elements in the screen header, before and after" },
+              { value: "2", label: "Views redesigned: Summary and Transcription" },
+            ]}
           />
-
-          <section>
-            <Kicker>About this project</Kicker>
-            <p className="text-base leading-relaxed text-ink-secondary sm:text-lg">
-              Stakeholder research and an information-architecture redesign
-              of the product&apos;s main screen, simplifying navigation and
-              the transcription layout.
-            </p>
-          </section>
-
-          <section>
-            <Kicker>Research</Kicker>
-            <p className="text-base leading-relaxed text-ink-secondary sm:text-lg">
-              Interviews with two people who build the product: its UI lead
-              and a frontend developer.
-            </p>
-          </section>
-
-          <section>
-            <Kicker>Result</Kicker>
-            <p className="mb-6 text-base leading-relaxed text-ink-secondary sm:text-lg">
-              The Summary and Transcription views were redesigned, and the
-              header went from 18 elements to 4.
-            </p>
-            <StatGrid
-              stats={[
-                { value: "18 → 4", label: "Elements in the screen header, before and after" },
-                { value: "2", label: "Views redesigned: Summary and Transcription" },
-                { value: "2", label: "Stakeholder interviews" },
-              ]}
-            />
-          </section>
-
-          <section>
-            <Kicker>Before and after</Kicker>
-            <p className="mb-6 text-base leading-relaxed text-ink-secondary sm:text-[17px]">
-              The Summary view, as it was and as redesigned. The large AI
-              warning above the summary became one line under the assistant,
-              the summary got a search field, and the page split into two
-              clear panes: the meeting on the left, its content on the right.
-            </p>
-            <div className="space-y-6">
-              {[
-                { src: "/images/work/audiocodes-before.webp", label: "Before", alt: "The original Meeting Insights summary screen with a large AI warning banner" },
-                { src: "/images/work/audiocodes-after.webp", label: "After", alt: "The redesigned Meeting Insights summary screen with two panes and a search field" },
-              ].map((im) => (
-                <figure key={im.src}>
-                  <figcaption className="mb-2 text-[15px] font-medium text-graphite">{im.label}</figcaption>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={im.src} alt={im.alt} width={1440} height={900} loading="lazy" className="block h-auto w-full rounded-[10px] ring-1 ring-rule" />
-                </figure>
-              ))}
-            </div>
-          </section>
-
-          <section>
-            <Kicker>Try the prototype</Kicker>
-            <FigmaEmbed
-              fileKey="sSPEp6OTLlFkzOQc11lA2k"
-              fileName="AudioCodes Meeting Insights"
-              nodeId="113:6415"
-              title="AudioCodes Meeting Insights live prototype"
-            />
-          </section>
-
-          <section>
-            <Kicker>Process &amp; Details</Kicker>
-            <FactGrid
-              facts={[
-                {
-                  label: "Scope",
-                  description:
-                    "A focused redesign of the product's main meeting-insights screen: navigation and the transcription layout.",
-                },
-                {
-                  label: "Approach",
-                  description:
-                    "Stakeholder research informed the information-architecture decisions behind the redesign.",
-                },
-                {
-                  label: "Role",
-                  description: "Solo, end-to-end: research through UI.",
-                },
-                {
-                  label: "Platform",
-                  description: "Enterprise desktop SaaS, English UI.",
-                },
-              ]}
-            />
-          </section>
         </div>
-      </main>
-      <ContactFooter />
-    </>
+      </section>
+
+      <section>
+        <Kicker>Summary view</Kicker>
+        <p className={`mb-8 ${prose}`}>
+          The page splits into two clear panes: the meeting on the left, its content on the right. The large AI
+          warning above the summary becomes one line under the assistant, and the summary gets a search field.
+        </p>
+        <div className="space-y-8">
+          <Shot label="Before" src="/images/work/audiocodes-before.webp" alt="The original Summary view with a large AI warning banner above the summary" width={1440} height={900} />
+          <Shot label="After" src="/images/work/audiocodes-after.webp" alt="The redesigned Summary view with two panes and a search field" width={1440} height={900} />
+        </div>
+      </section>
+
+      <section>
+        <Kicker>Transcription view</Kicker>
+        <p className={`mb-8 ${prose}`}>
+          Before, the warning sat between the tabs and the transcript, and filtering by speaker happened in a
+          timeline under the video, far from the text it filtered. After, search runs the full width, the speaker
+          filter sits directly above the transcript with a Reset, and each line of speech has more room.
+        </p>
+        <div className="space-y-8">
+          <Shot label="Before" src="/images/work/audiocodes/transcription-before.webp" alt="The original Transcription view: AI warning banner above the transcript, speaker timeline under the video" width={1440} height={900} />
+          <Shot label="After" src="/images/work/audiocodes/transcription-after.webp" alt="The redesigned Transcription view: full-width search, speaker filter above the transcript" width={1440} height={900} />
+        </div>
+      </section>
+
+      <section>
+        <Kicker>Try the prototype</Kicker>
+        <FigmaEmbed fileKey="sSPEp6OTLlFkzOQc11lA2k" fileName="AudioCodes Meeting Insights" nodeId="113:6415" title="Meeting Insights prototype" poster="/images/work/audiocodes-after.webp" />
+      </section>
+    </CaseStudy>
   );
 }

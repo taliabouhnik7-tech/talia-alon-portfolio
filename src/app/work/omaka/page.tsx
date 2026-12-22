@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Nav from "@/components/Nav";
-import ContactFooter from "@/components/ContactFooter";
-import CaseStudyHeader from "@/components/case-study/CaseStudyHeader";
+import CaseStudy, { prose } from "@/components/case-study/CaseStudy";
+import Facts from "@/components/case-study/Facts";
 import SlideStack from "@/components/case-study/SlideStack";
 import FactGrid from "@/components/case-study/FactGrid";
 import Kicker from "@/components/Kicker";
@@ -16,37 +15,22 @@ const slide = (k: number) => `/images/work/omaka/slide-${String(k).padStart(2, "
 
 export default function OmakaPage() {
   return (
-    <>
-      <Nav />
-      <main className="flex-1">
-        <CaseStudyHeader kicker="Case Study · Solo · Branding · Brand Book" title="OMAKA — brand book"
-          context="Solo brand identity project."
-        />
-
-        <div className="mx-auto max-w-4xl space-y-14 px-5 py-12 sm:px-8 sm:py-16">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={slide(2)}
-            alt="The Omaka logo: two white rings forming a fish, above the name in red"
-            width={1400}
-            height={788}
-            className="block h-auto w-full rounded-[12px] bg-[#f3f3f3]"
-          />
-
-          <dl className="grid grid-cols-1 gap-x-8 gap-y-3 border-y border-border py-6 text-sm sm:grid-cols-2">
-            <div className="flex gap-2"><dt className="font-semibold text-ink">Role:</dt><dd className="text-ink-secondary">Brand identity, solo</dd></div>
-            <div className="flex gap-2"><dt className="font-semibold text-ink">Deliverable:</dt><dd className="text-ink-secondary">Brand book</dd></div>
-            <div className="flex gap-2"><dt className="font-semibold text-ink">Tools:</dt><dd className="text-ink-secondary">Illustrator, Photoshop</dd></div>
-            <div className="flex gap-2"><dt className="font-semibold text-ink">Year:</dt><dd className="text-ink-secondary">2026</dd></div>
-          </dl>
-
-          <section className="space-y-5 text-base leading-relaxed text-ink-secondary sm:text-lg">
-            <p>
-              Omaka is a sushi brand. I designed its identity and wrote the brand book that keeps it consistent
-              wherever it appears.
-            </p>
-          </section>
-
+    <CaseStudy
+      slug="omaka"
+      meta="Solo, brand identity"
+      title="OMAKA"
+      subtitle="Brand book for a sushi brand"
+      intro="I designed the identity for Omaka, a sushi brand, and wrote the brand book that keeps it consistent wherever it appears."
+      cover={{ src: slide(2), alt: "The Omaka logo: two white rings forming a fish, above the name in red", width: 1400, height: 788 }}
+    >
+      <Facts
+        items={[
+          { label: "Role", value: "Brand identity, solo" },
+          { label: "Deliverable", value: "Brand book, 13 pages" },
+          { label: "Tools", value: "Illustrator, Photoshop" },
+          { label: "Year", value: "2026" },
+        ]}
+      />
           <section>
             <Kicker>What&apos;s in the brand book</Kicker>
             <FactGrid
@@ -61,7 +45,7 @@ export default function OmakaPage() {
 
           <section>
             <Kicker>The brand book</Kicker>
-            <p className="mb-6 text-ink-secondary">All 13 pages, in order.</p>
+            <p className={`mb-8 ${prose}`}>All 13 pages, in order.</p>
             <SlideStack
               slides={[
                 "Cover",
@@ -80,9 +64,6 @@ export default function OmakaPage() {
               ].map((alt, k) => ({ src: slide(k + 1), alt }))}
             />
           </section>
-        </div>
-      </main>
-      <ContactFooter />
-    </>
+    </CaseStudy>
   );
 }

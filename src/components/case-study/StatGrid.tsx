@@ -1,23 +1,18 @@
-import Reveal from "@/components/Reveal";
-
 export type Stat = {
   value: string;
   label: string;
 };
 
 export default function StatGrid({ stats }: { stats: Stat[] }) {
+  const cols = stats.length === 2 ? "sm:grid-cols-2" : stats.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-4";
   return (
-    <div className={`grid grid-cols-2 gap-4 ${stats.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-4"}`}>
-      {stats.map((stat, i) => (
-        <Reveal key={stat.label} delay={(i % 4) * 0.06}>
-          <div className="h-full rounded-[12px] bg-canvas p-5">
-            <p className="text-3xl font-semibold tracking-[-0.02em] text-accent">{stat.value}</p>
-            <p className="mt-2 text-sm leading-snug text-ink-secondary">
-              {stat.label}
-            </p>
-          </div>
-        </Reveal>
+    <dl className={`grid grid-cols-2 gap-x-8 ${cols}`}>
+      {stats.map((stat) => (
+        <div key={stat.label} className="flex flex-col-reverse justify-end border-t border-rule py-5">
+          <dt className="mt-2 text-[15px] leading-snug text-graphite-soft">{stat.label}</dt>
+          <dd className="text-[34px] leading-none font-semibold tracking-[-0.03em] text-graphite">{stat.value}</dd>
+        </div>
       ))}
-    </div>
+    </dl>
   );
 }

@@ -24,8 +24,8 @@ export const projects: Project[] = [
     role: "Solo",
     category: "Enterprise SaaS",
     description:
-      "Stakeholder research and a clearer information architecture for a meeting-insights product.",
-    image: "/images/work/audiocodes-cover.png",
+      "A redesign of the main screen of a meeting-insights product, based on interviews with two people who build it.",
+    image: "/images/work/audiocodes-cover.webp",
   },
   {
     slug: "y-platform",
@@ -33,7 +33,7 @@ export const projects: Project[] = [
     role: "Solo",
     category: "EdTech, UX/UI and branding",
     description:
-      "An online math course for grades 7–12: flows, catalogue and the full brand.",
+      "An online math course for grades 7 to 12. I designed the flows, the catalogue and the brand.",
     image: "/images/work/y-platform-cover.png",
   },
   {
@@ -42,8 +42,8 @@ export const projects: Project[] = [
     role: "Solo",
     category: "AI product",
     description:
-      "A training dashboard for chefs, with an AI coach and skill tracking.",
-    image: "/images/work/chef-coach-cover.png",
+      "A training dashboard for cooks: skill tracking, an AI coach, and a place to decompress after service.",
+    image: "/images/work/chef-coach-cover.webp",
   },
   {
     slug: "spark",
@@ -89,7 +89,7 @@ export const projects: Project[] = [
     role: "Team",
     category: "Luxury e-commerce",
     description:
-      "Luxury jewelry e-commerce for web and mobile, built around trust.",
+      "A jewelry shop for web and mobile, designed around the doubts of buying diamonds online.",
     image: "/images/work/aloora-cover.png",
   },
   {
@@ -98,7 +98,13 @@ export const projects: Project[] = [
     role: "Team",
     category: "Campaign microsite",
     description:
-      "A campaign microsite turning nostalgia for Tangled into donations.",
+      "A microsite for a charity screening of Tangled, built around hair donation.",
     image: "/images/work/tangled-cover.png",
   },
 ];
+
+// The four deepest case studies lead; the rest follow as more work.
+export const FEATURED = ["bakery", "audiocodes", "y-platform", "chef-coach"];
+// In More projects, the ones Talia is proudest of take the first row.
+export const MORE_ORDER = ["bubble", "aloora", "omaka", "spark", "heichal-etzion", "tangled"];
+export const WORK_ORDER = [...FEATURED, ...MORE_ORDER];

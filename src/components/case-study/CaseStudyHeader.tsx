@@ -1,50 +1,29 @@
 import Link from "next/link";
 
-/**
- * Accepts the existing "Case Study · Solo · …" kicker and "Name — subtitle"
- * title strings and renders them as a plain meta line and a two-level heading.
- */
 export default function CaseStudyHeader({
-  kicker,
+  meta,
   title,
-  tagline,
-  context,
+  subtitle,
+  intro,
 }: {
-  kicker: string;
+  meta: string;
   title: string;
-  tagline?: string;
-  context?: string;
+  subtitle?: string;
+  intro: string;
 }) {
-  const tags = kicker
-    .split("·")
-    .map((t) => t.trim())
-    .filter((t) => t && t.toLowerCase() !== "case study");
-  const [name, subtitle] = title.split(" — ");
-
   return (
     <div className="mx-auto max-w-4xl px-5 pt-10 sm:px-8 sm:pt-14">
-      <Link href="/#work" className="text-[15px] text-graphite-soft transition-colors hover:text-graphite">
-        Back to all work
+      <Link href="/#work" className="text-[15px] text-graphite-soft underline decoration-graphite/20 underline-offset-4 transition-colors hover:text-graphite">
+        All work
       </Link>
-      <p className="mt-10 text-[15px] text-graphite-soft">
-        {tags
-          .map((t, i) => (i === 0 ? t : t.split(" ").map((w) => (/[A-Z].*[A-Z]/.test(w) ? w : w.toLowerCase())).join(" ")))
-          .join(", ")}
-      </p>
-      <h1 className="mt-5 text-[40px] leading-[1.02] font-semibold tracking-[-0.035em] text-graphite sm:text-[60px]">
-        {name}
+      <p className="mt-10 text-[15px] text-graphite-soft">{meta}</p>
+      <h1 className="mt-3 text-[40px] leading-[1.02] font-semibold tracking-[-0.035em] text-graphite sm:text-[60px]">
+        {title}
       </h1>
       {subtitle ? (
-        <p className="mt-3 text-[22px] leading-snug tracking-[-0.015em] text-graphite-soft sm:text-[26px]">
-          {subtitle.charAt(0).toUpperCase() + subtitle.slice(1)}
-        </p>
+        <p className="mt-3 text-[22px] leading-snug tracking-[-0.015em] text-graphite-soft sm:text-[26px]">{subtitle}</p>
       ) : null}
-      {context ? (
-        <p className="mt-6 max-w-[62ch] border-l-2 border-select pl-4 text-base leading-[1.6] text-graphite">
-          {context}
-        </p>
-      ) : null}
-      {tagline ? <p className="mt-4 max-w-[60ch] text-lg leading-[1.6] text-graphite-soft">{tagline}</p> : null}
+      <p className="mt-6 max-w-[60ch] text-[18px] leading-[1.6] text-graphite sm:text-[20px]">{intro}</p>
     </div>
   );
 }

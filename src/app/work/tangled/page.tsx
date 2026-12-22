@@ -1,101 +1,73 @@
 import type { Metadata } from "next";
-import Nav from "@/components/Nav";
-import ContactFooter from "@/components/ContactFooter";
-import CaseStudyHeader from "@/components/case-study/CaseStudyHeader";
-import MockupCover from "@/components/case-study/MockupCover";
-import FigmaEmbed from "@/components/case-study/FigmaEmbed";
+import CaseStudy, { prose } from "@/components/case-study/CaseStudy";
+import Facts from "@/components/case-study/Facts";
 import PullQuote from "@/components/case-study/PullQuote";
+import FigmaEmbed from "@/components/case-study/FigmaEmbed";
 import Kicker from "@/components/Kicker";
+import Shot from "@/components/case-study/Shot";
 
 export const metadata: Metadata = {
-  title: "Tangled Fan Experience | Talia Alon",
+  title: "Tangled fan experience | Talia Alon",
   description:
-    "A movie-themed microsite tying nostalgia for Tangled to a real cause: ticket proceeds and hair donations supporting cancer patients.",
+    "A microsite for a charity screening of Tangled, where ticket proceeds and a hair-donation station support cancer patients.",
 };
 
 export default function TangledPage() {
   return (
-    <>
-      <Nav />
-      <main className="flex-1">
-        <CaseStudyHeader
-          kicker="Case Study · Team · Creative Microsite"
-          title="Tangled Fan Experience"
-          tagline="A movie-themed microsite tying nostalgia for Tangled to a real cause."
-          context="Team project, four members."
-        />
+    <CaseStudy
+      slug="tangled"
+      meta="Team of four, campaign microsite"
+      title="Tangled fan experience"
+      intro="A microsite for a charity screening of the film. Ticket proceeds and a hair-donation station at the event support cancer patients."
+      cover={{ src: "/images/work/tangled-cover.png", alt: "The Tangled fan experience site on a laptop", width: 808, height: 632 }}
+    >
+      <Facts
+        items={[
+          { label: "Team", value: "Four people" },
+          { label: "Platform", value: "Desktop web" },
+          { label: "Tools", value: "Figma" },
+          { label: "Process", value: "Research, wireframes, UI, prototype" },
+        ]}
+      />
 
-        <div className="mx-auto max-w-4xl space-y-14 px-5 py-12 sm:px-8 sm:py-16">
-          <MockupCover
-            src="/images/work/tangled-cover.png"
-            alt="Tangled Fan Experience site shown on a laptop mockup"
-            priority
+      <section>
+        <Kicker>Research</Kicker>
+        <p className={prose}>
+          We rewatched the film and reviewed social content and comparable sites. The audience we identified is
+          girls and women with a nostalgic connection to it.
+        </p>
+      </section>
+
+      <section>
+        <Kicker>The decision</Kicker>
+        <p className={prose}>
+          The film&apos;s central image is hair, and its theme is chasing a dream. That led us to hair donation for
+          cancer patients, and we built the whole flow around that one real-world action. Around it sit lighter
+          experiences: a karaoke mode, merchandise and an at-home lantern-making kit.
+        </p>
+        <div className="mt-8">
+          <Shot
+            src="/images/work/tangled/dream.webp"
+            alt="The Make a dream come true section: a lantern-making card and a card about the charity screening and hair donation"
+            width={1536}
+            height={790}
+            caption="Home page, second section. The screening and the donation are introduced before the trailer and the cast."
           />
-
-          <section>
-            <Kicker>Concept</Kicker>
-            <p className="text-base leading-relaxed text-ink-secondary sm:text-lg">
-              A charity screening where ticket proceeds and an on-site
-              hair-donation station support cancer patients, built around
-              nostalgia for Tangled rather than treating the film as a
-              simple backdrop.
-            </p>
-          </section>
-
-          <section>
-            <Kicker>Research</Kicker>
-            <p className="text-base leading-relaxed text-ink-secondary sm:text-lg">
-              Rewatched the film and reviewed social content and comparable
-              sites; identified the audience as girls and women with a
-              nostalgic connection to the film. The character&apos;s long
-              hair and &quot;chasing a dream&quot; theme led directly to
-              pairing the concept with hair donation and cancer-patient
-              support, alongside lighter experiences like karaoke mode,
-              merch, and an at-home lantern-making kit.
-            </p>
-          </section>
-
-          <section>
-            <Kicker>Decision</Kicker>
-            <p className="text-base leading-relaxed text-ink-secondary sm:text-lg">
-              Built the whole flow around a real-world action tied to the
-              film&apos;s central image (hair) rather than treating the
-              donation as an afterthought bolted onto a standard ticketing
-              site.
-            </p>
-          </section>
-
-          <section>
-            <Kicker>Why</Kicker>
-            <PullQuote>
-              A nostalgia site with a &quot;donate&quot; button feels
-              transactional; anchoring the ask to the film&apos;s own
-              symbolism (the braid, the lanterns) made giving feel like part
-              of the story rather than an interruption of it.
-            </PullQuote>
-          </section>
-
-          <section>
-            <FigmaEmbed
-              fileKey="TpRdmFdcmavII0exeZN0Ao"
-              fileName="Tangled Fan Experience"
-              nodeId="609:808"
-              title="Tangled Fan Experience live prototype"
-            />
-          </section>
-
-          <section>
-            <Kicker>Presentation</Kicker>
-            <FigmaEmbed
-              fileKey="TpRdmFdcmavII0exeZN0Ao"
-              fileName="Tangled Fan Experience"
-              nodeId="811:456"
-              title="Tangled Fan Experience presentation deck"
-            />
-          </section>
         </div>
-      </main>
-      <ContactFooter />
-    </>
+        <div className="mt-10">
+          <PullQuote>A nostalgia site with a donate button feels like a transaction. Tied to the braid and the lanterns, giving becomes part of the story.</PullQuote>
+        </div>
+      </section>
+
+      <section>
+        <Kicker>Try the prototype</Kicker>
+        <FigmaEmbed fileKey="TpRdmFdcmavII0exeZN0Ao" fileName="Tangled Fan Experience" nodeId="609:808" title="Tangled fan experience prototype" poster="/images/work/tangled/dream.webp" />
+      </section>
+
+      <section>
+        <Kicker>Presentation</Kicker>
+        <FigmaEmbed fileKey="TpRdmFdcmavII0exeZN0Ao" fileName="Tangled Fan Experience" nodeId="811:456" title="Tangled fan experience presentation" />
+      </section>
+    </CaseStudy>
   );
 }

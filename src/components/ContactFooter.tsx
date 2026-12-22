@@ -1,8 +1,8 @@
 const links = [
   { label: "Email", value: "taliabouhnik7@gmail.com", href: "mailto:taliabouhnik7@gmail.com" },
   { label: "Phone", value: "058-666-6623", href: "tel:+972586666623" },
-  { label: "LinkedIn", value: "View profile", href: "https://www.linkedin.com/in/talia-bouhnik-091196412", external: true },
-  { label: "Behance", value: "behance.net/5dec536b", href: "https://www.behance.net/5dec536b", external: true },
+  { label: "LinkedIn", value: "Open profile", href: "https://www.linkedin.com/in/talia-bouhnik-091196412", external: true },
+  { label: "Behance", value: "Open profile", href: "https://www.behance.net/5dec536b", external: true },
   { label: "CV", value: "Download PDF", href: "/cv/Talia_Alon_CV.pdf", external: true },
 ];
 
@@ -14,7 +14,7 @@ export default function ContactFooter() {
           <div>
             <h2 className="text-[28px] font-semibold tracking-[-0.025em] text-graphite">Contact</h2>
             <p className="mt-2 max-w-[36ch] text-[17px] leading-[1.55] text-graphite-soft">
-              Hiring for a UX/UI role? I&apos;d be happy to talk.
+              I&apos;m looking for a UX/UI role, at a product company or a UX consultancy. Email is the fastest way to reach me.
             </p>
           </div>
           <dl className="grid gap-6 sm:grid-cols-[1.5fr_1fr_1fr]">
@@ -25,6 +25,7 @@ export default function ContactFooter() {
                   <a
                     href={l.href}
                     {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    {...(l.external ? { "aria-label": `${l.label}: ${l.value}` } : {})}
                     className="text-[17px] font-medium [overflow-wrap:anywhere] text-graphite underline decoration-graphite/20 underline-offset-4 hover:decoration-select"
                   >
                     {l.value}

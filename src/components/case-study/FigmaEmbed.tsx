@@ -1,18 +1,26 @@
+"use client";
+
+import { useState } from "react";
+
 /**
- * Live Figma prototype or slides, shown right on the page.
- * A direct "Open in Figma" link sits underneath for full-screen viewing.
+ * A Figma prototype or deck. It loads only when asked for: the page stays fast,
+ * and nobody is left looking at an empty frame while Figma starts up. A direct
+ * link to Figma is always there as well.
  */
 export default function FigmaEmbed({
   fileKey,
   fileName,
   nodeId,
   title,
+  poster,
 }: {
   fileKey: string;
   fileName: string;
   nodeId: string;
   title: string;
+  poster?: string;
 }) {
+  const [open, setOpen] = useState(false);
   const dash = nodeId.replace(":", "-");
   const slug = encodeURIComponent(fileName.replace(/\s+/g, "-"));
   const params = `node-id=${dash}&starting-point-node-id=${dash}&scaling=scale-down-width&content-scaling=fixed`;
@@ -21,18 +29,37 @@ export default function FigmaEmbed({
 
   return (
     <div className="overflow-hidden rounded-[12px] bg-canvas ring-1 ring-rule">
-      <div className="relative aspect-[16/10] w-full">
-        {/* Sits behind the iframe until Figma paints over it. */}
-        <div aria-hidden className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-[15px] text-graphite-soft">
-          <span className="h-5 w-5 animate-spin rounded-full border-2 border-graphite-soft/30 border-t-select motion-reduce:animate-none" />
-          Loading the prototype from Figma…
-        </div>
-        <iframe src={embedUrl} title={title} loading="lazy" allowFullScreen className="absolute inset-0 h-full w-full" />
+      <div className="relative aspect-[4/3] w-full sm:aspect-[16/10]">
+        {open ? (
+          <>
+            <p aria-hidden className="absolute inset-0 flex items-center justify-center px-6 text-center text-[15px] text-graphite-soft">
+              Loading from Figma. This can take a few seconds.
+            </p>
+            <iframe src={embedUrl} title={title} allowFullScreen className="absolute inset-0 h-full w-full" />
+          </>
+        ) : (
+          <>
+            {poster ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={poster} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top opacity-25" />
+            ) : null}
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center">
+              <button
+                type="button"
+                onClick={() => setOpen(true)}
+                className="rounded-full bg-graphite px-5 py-3 text-[15px] font-medium text-frame transition-colors hover:bg-white"
+              >
+                Load it here
+              </button>
+              <p className="text-[15px] text-graphite">Interactive, from Figma. Takes a few seconds to load.</p>
+            </div>
+          </>
+        )}
       </div>
-      <div className="flex items-center justify-between border-t border-rule bg-canvas px-4 py-2.5 text-[14px]">
+      <div className="flex items-center justify-between gap-4 border-t border-rule px-4 py-3 text-[15px]">
         <span className="text-graphite-soft">{title}</span>
-        <a href={openUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-select hover:underline">
-          Open full screen
+        <a href={openUrl} target="_blank" rel="noopener noreferrer" className="shrink-0 font-medium text-accent-strong underline decoration-accent-strong/40 underline-offset-4 hover:decoration-accent-strong">
+          Open in Figma
         </a>
       </div>
     </div>

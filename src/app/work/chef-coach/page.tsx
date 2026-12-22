@@ -1,120 +1,90 @@
 import type { Metadata } from "next";
-import Nav from "@/components/Nav";
-import ContactFooter from "@/components/ContactFooter";
-import CaseStudyHeader from "@/components/case-study/CaseStudyHeader";
-import MockupCover from "@/components/case-study/MockupCover";
+import CaseStudy, { prose } from "@/components/case-study/CaseStudy";
+import Facts from "@/components/case-study/Facts";
 import FigmaEmbed from "@/components/case-study/FigmaEmbed";
-import FactGrid from "@/components/case-study/FactGrid";
-import Kicker from "@/components/Kicker";
 import ProblemDecision from "@/components/case-study/ProblemDecision";
+import Shot from "@/components/case-study/Shot";
+import Kicker from "@/components/Kicker";
 
 export const metadata: Metadata = {
   title: "Chef Coach | Talia Alon",
   description:
-    "A culinary training dashboard built around an AI coach: skill tracking, personalized recommendations, and community support for kitchen professionals.",
+    "A training dashboard for professional cooks: skill tracking, an AI coach called Luca, and a place to decompress after service.",
 };
 
 export default function ChefCoachPage() {
   return (
-    <>
-      <Nav />
-      <main className="flex-1">
-        <CaseStudyHeader
-          kicker="Case Study · Solo · AI Coaching Platform"
-          title="Chef Coach"
-          context="Solo project. The screen layout came out of a stakeholder interview."
+    <CaseStudy
+      slug="chef-coach"
+      meta="Solo, AI coaching product"
+      title="Chef Coach"
+      intro="A training dashboard for professional cooks: skill tracking, an AI coach called Luca, and a place to decompress after service. The screen layout came out of a stakeholder interview."
+      cover={{ src: "/images/work/chef-coach-cover.webp", alt: "The Chef Coach dashboard on a desktop screen", width: 1600, height: 1200 }}
+    >
+      <Facts
+        items={[
+          { label: "Role", value: "UX and UI, solo" },
+          { label: "Platform", value: "Desktop web, English UI" },
+          { label: "Tools", value: "Figma" },
+          { label: "Research", value: "Three personas, a 13-scenario use case script, a competitor analysis and a stakeholder interview" },
+        ]}
+      />
+
+      <section>
+        <Kicker>The dashboard</Kicker>
+        <p className={`mb-8 ${prose}`}>
+          One screen, top to bottom: where my skills stand, what to learn next, this week&apos;s challenge, and
+          somewhere to let the pressure out.
+        </p>
+        <Shot
+          src="/images/work/chef-coach/dashboard.webp"
+          alt="The full Chef Coach dashboard: My Skills, Luca's Picks, Discover, Your Playbook and Off the Pass"
+          width={1920}
+          height={2370}
+          eager
         />
+      </section>
 
-        <div className="mx-auto max-w-4xl space-y-14 px-5 py-12 sm:px-8 sm:py-16">
-          <MockupCover
-            src="/images/work/chef-coach-cover.png"
-            alt="Chef Coach dashboard shown on a laptop mockup"
-            priority
+      <section>
+        <Kicker>Key decisions</Kicker>
+        <div className="space-y-12">
+          <ProblemDecision
+            title="Check-in, not Start a Shift"
+            problem="Cooks use the coach off service, not during a shift in the kitchen."
+            decision="I renamed the entry point from “Start a Shift” to “Check-in”, so the language matches the moment people open it."
           />
-
-          <section>
-            <Kicker>About this project</Kicker>
-            <p className="text-base leading-relaxed text-ink-secondary sm:text-lg">
-              A culinary training dashboard built around an AI coach:
-              skill tracking, personalized recommendations, and community
-              support for kitchen professionals.
-            </p>
-          </section>
-
-          <section>
-            <Kicker>Research</Kicker>
-            <p className="text-base leading-relaxed text-ink-secondary sm:text-lg">
-              A product design document with three personas, a 13-scenario use
-              case script and a competitor analysis, plus a stakeholder
-              interview that defined the screen layout.
-            </p>
-          </section>
-
-          <section>
-            <Kicker>Key decisions</Kicker>
-            <div className="space-y-4">
-              <ProblemDecision
-                title="Check-in, not Start a Shift"
-                problem="The coach is used off service, not during a shift in the kitchen."
-                decision="Renamed the entry point from “Start a Shift” to “Check-in”, so the language matches when people actually use it."
-              />
-              <ProblemDecision
-                title="Mastery, not leaderboards"
-                problem="How to show a cook’s progress over time."
-                decision="Rank progression based on mastering skills, with no leaderboards."
-              />
-              <ProblemDecision
-                title="A habit loop, not an addiction loop"
-                problem="There was a request for more “addictive” engagement mechanics."
-                decision="Kept engagement to habit-building: a short check-in, a coach tone each user picks (supportive or tough), and a wellbeing zone for pressure."
-              />
-            </div>
-          </section>
-
-          <section>
-            <Kicker>Try the prototype</Kicker>
-            <FigmaEmbed
-              fileKey="uuDXGI4ppJTTvwjodTGOHx"
-              fileName="Chef Coach"
-              nodeId="197:5143"
-              title="Chef Coach live prototype"
+          <ProblemDecision
+            title="Mastery, not leaderboards"
+            problem="A cook's progress has to be visible over time without turning the kitchen into a ranking."
+            decision="Rank comes from mastering skills. Each skill shows its level, the XP to the next one and one suggested next step. There is no leaderboard."
+          >
+            <Shot
+              src="/images/work/chef-coach/skills.webp"
+              alt="My Skills: six skill cards with a level, an XP bar and a suggested next lesson, beside Luca's Picks"
+              width={1680}
+              height={408}
             />
-          </section>
-
-          <section>
-            <Kicker>Design system</Kicker>
-            <p className="mb-6 text-base leading-relaxed text-ink-secondary sm:text-[17px]">
-              Pulled directly from the file&apos;s own design-tokens
-              documentation and behavior annotations.
-            </p>
-            <FactGrid
-              facts={[
-                {
-                  label: "Color",
-                  description:
-                    "A primary red (#D20A11) against near-black text (#030303) and a set of neutral surface/border tones.",
-                },
-                {
-                  label: "Spacing",
-                  description:
-                    "A defined scale from 2px up to 120px.",
-                },
-                {
-                  label: "Border radius",
-                  description:
-                    "Only two options: sharp (0) or fully round (100px), no in-between values.",
-                },
-                {
-                  label: "Interaction detail",
-                  description:
-                    "Annotated skeleton loading states for the “My Skills” table and “Luca’s Picks” cards, an empty state (“No skills tracked yet. Start your first lesson.”), and dynamic overlays for a weekly challenge, an Ask-a-Chef chat input, and a guided breathing / well-being session.",
-                },
-              ]}
+          </ProblemDecision>
+          <ProblemDecision
+            title="A habit loop, not an addiction loop"
+            problem="There was a request for more “addictive” engagement mechanics."
+            decision="I kept engagement to habit-building: a short check-in, a coach tone each user picks (supportive or tough), and Off the Pass, a wellbeing zone for pressure."
+          >
+            <Shot
+              src="/images/work/chef-coach/off-the-pass.webp"
+              alt="Off the Pass: stories from other chefs about pressure, and a guided breathing session"
+              width={1680}
+              height={790}
+              caption="Off the Pass: other cooks' stories, and a guided breathing session."
             />
-          </section>
+          </ProblemDecision>
         </div>
-      </main>
-      <ContactFooter />
-    </>
+      </section>
+
+      <section>
+        <Kicker>Try the prototype</Kicker>
+        <FigmaEmbed fileKey="uuDXGI4ppJTTvwjodTGOHx" fileName="Chef Coach" nodeId="197:5143" title="Chef Coach prototype" poster="/images/work/chef-coach/dashboard.webp" />
+      </section>
+    </CaseStudy>
   );
 }

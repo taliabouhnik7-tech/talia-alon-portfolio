@@ -1,26 +1,12 @@
-import Reveal from "@/components/Reveal";
-
-export default function TradeOff({
-  tension,
-  resolution,
-}: {
-  tension: string;
-  resolution: string;
-}) {
+export default function TradeOff({ tension, resolution }: { tension: string; resolution: string }) {
+  const row = "text-[16px] leading-[1.6] text-graphite-soft sm:text-[17px]";
   return (
-    <Reveal>
-      <div className="rounded-[12px] border border-dashed border-border-strong bg-frame p-6 sm:p-8">
-        <p className="text-[14px] font-medium text-graphite">
-          Honest trade-off
-        </p>
-        <p className="mt-3 text-base leading-relaxed text-ink-secondary sm:text-[17px]">
-          {tension}
-        </p>
-        <p className="mt-3 text-sm leading-relaxed sm:text-base">
-          <span className="font-semibold text-ink">Resolution: </span>
-          <span className="text-ink-secondary">{resolution}</span>
-        </p>
-      </div>
-    </Reveal>
+    <div className="rounded-[12px] border border-dashed border-border-strong p-6 sm:p-8">
+      <p className={row}>{tension}</p>
+      <p className={`mt-3 ${row}`}>
+        <span className="font-semibold text-graphite">What I did instead. </span>
+        {resolution}
+      </p>
+    </div>
   );
 }

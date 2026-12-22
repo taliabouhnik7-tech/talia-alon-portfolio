@@ -15,20 +15,29 @@ Stack: Next.js 16 App Router, React 19, Tailwind v4. Read AGENTS.md first.
 ## Where things are
 - Home: src/components/{Hero,WorkGrid,ProjectCard,Background,ContactFooter,Nav}.tsx
 - Background brain animation: src/components/Background.tsx + src/data/brain3d.ts (generated point data)
-- Case studies: src/app/work/<slug>/page.tsx, shared parts in src/components/case-study/
-- Project list: src/data/projects.ts
+- Case studies: src/app/work/<slug>/page.tsx. Every page uses the shared frame in src/components/case-study/CaseStudy.tsx (header, cover, Facts row, sections, next project).
+- Project list and order: src/data/projects.ts (FEATURED, MORE_ORDER, WORK_ORDER)
 - Colours/tokens: src/app/globals.css (dark theme)
+- Font: Schibsted Grotesk, self-hosted in src/fonts (no Google Fonts request at build time)
+- Figma prototypes load on click (FigmaEmbed). They did not load on their own in testing, so real screens carry each page.
 
-## Open items (from the 15-recruiter review, Dec 2026)
-Can be done without her:
-- Remove "2 stakeholder interviews" from the AudioCodes stats.
-- Y: "User research surfaced..." claims research that isn't described; reword.
-- Show "Behance" / "Open live site" instead of raw URLs.
-- Mobile hero: "Download CV" wraps alone onto a second row.
-- Raise contrast of small grey captions.
-Need her input:
+## Done in the Dec 22 2026 audit
+- Real screens exported from the Figma files for AudioCodes (Transcription before/after), Y (home, catalogue, lesson) and Chef Coach (dashboard, skills, Off the Pass). ALOORA and Tangled have one screen each, captured from the prototype.
+- Sharper covers for AudioCodes and Chef Coach, exported from the mockup frames in Figma.
+- All copy rewritten: first person, no em dashes, arrows or middle dots. Claims that the screens contradicted were removed (see open items).
+- Removed: "2 stakeholder interviews" stat, the "User research surfaced" line on Y, the Chef Coach "Design system" block (its border-radius claim contradicted the design).
+
+## Open items
+Need Talia:
 - Her own role in each team project (Bubble, ALOORA, Tangled).
-- A screenshot of the bakery admin / theme editor (decision 05 has no image).
-- Any real number from the bakery (orders, repeat customers).
+- Y pricing: the old text said a full course costs 49 NIS against 150 NIS an hour for a tutor. The catalogue screen shows 49 NIS a month per topic and 169 NIS a month for the full course. The page now follows the screen.
+- Is the Y persona based on interviews or on her tutoring experience? Nothing on the page claims research now.
+- Chef Coach: which design tokens are really hers (the tokens doc sits in a Figma section marked to ignore).
 - Bubble survey sample size.
+- A screenshot of the bakery admin / theme editor (decision 05 has no image). Any real number from the bakery.
+- Whether AudioCodes asked for the redesign or it was self-initiated; whether Heichal Etzion went live.
 - SPARK screens in her Figma: "Start the addiction" button, "let's Create you a profile", "Curios".
+Need another session (Figma MCP quota ran out; Behance blocked automated browsing):
+- Export real screens for Bubble, more of ALOORA and Tangled, the Y cover, and sharper covers for Y, Bubble, ALOORA and Tangled (the current ones are 808px wide).
+- Compare every project with its Behance page.
+- Check that each Figma file is shared as "Anyone with the link can view" (test the Open in Figma links in a private window).

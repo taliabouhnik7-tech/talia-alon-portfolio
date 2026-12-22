@@ -1,98 +1,88 @@
 import type { Metadata } from "next";
-import Nav from "@/components/Nav";
-import ContactFooter from "@/components/ContactFooter";
-import CaseStudyHeader from "@/components/case-study/CaseStudyHeader";
-import MockupCover from "@/components/case-study/MockupCover";
-import FigmaEmbed from "@/components/case-study/FigmaEmbed";
+import CaseStudy from "@/components/case-study/CaseStudy";
+import Facts from "@/components/case-study/Facts";
 import PersonaCard from "@/components/case-study/PersonaCard";
 import ProblemDecision from "@/components/case-study/ProblemDecision";
 import PullQuote from "@/components/case-study/PullQuote";
+import FigmaEmbed from "@/components/case-study/FigmaEmbed";
 import Kicker from "@/components/Kicker";
+import Shot from "@/components/case-study/Shot";
 
 export const metadata: Metadata = {
-  title: "ALOORA: Luxury Jewelry E-commerce | Talia Alon",
-  description:
-    "A premium jewelry e-commerce experience across web and mobile, where digital convenience meets boutique luxury.",
+  title: "ALOORA | Talia Alon",
+  description: "A jewelry shop for web and mobile, designed around the doubts people have when buying diamonds online.",
 };
 
 export default function AlooraPage() {
   return (
-    <>
-      <Nav />
-      <main className="flex-1">
-        <CaseStudyHeader
-          kicker="Case Study · Team · Web & Mobile"
-          title="ALOORA — Luxury Jewelry E-commerce"
-          tagline="Where Digital Convenience Meets Boutique Luxury."
-          context="Team project, four members."
+    <CaseStudy
+      slug="aloora"
+      meta="Team of four, e-commerce for web and mobile"
+      title="ALOORA"
+      subtitle="A jewelry shop for web and mobile"
+      intro="Buying a diamond online means paying a lot for something you haven't seen. We designed the shop around the three doubts that stop that purchase."
+      cover={{ src: "/images/work/aloora-cover.png", alt: "The ALOORA shop on a phone held in a hand", width: 808, height: 632 }}
+    >
+      <Facts
+        items={[
+          { label: "Team", value: "Four people" },
+          { label: "Platform", value: "Desktop and mobile web" },
+          { label: "Tools", value: "Figma" },
+          { label: "Process", value: "Persona, wireframes, UI for both sizes, prototype" },
+        ]}
+      />
+
+      <section>
+        <Kicker>Who it is for</Kicker>
+        <PersonaCard
+          name="Maya"
+          meta="34, product manager, Tel Aviv"
+          description="Maya likes to research and compare diamonds online, without a salesperson pushing. She is anxious about buying something expensive she hasn't seen."
         />
+      </section>
 
-        <div className="mx-auto max-w-4xl space-y-14 px-5 py-12 sm:px-8 sm:py-16">
-          <MockupCover
-            src="/images/work/aloora-cover.png"
-            alt="ALOORA jewelry e-commerce site shown across desktop, laptop, and phone mockups"
-            priority
+      <section>
+        <Kicker>Key decisions</Kicker>
+        <div className="space-y-10">
+          <ProblemDecision
+            title="“Is it real?”"
+            problem="High-value purchases online come with a trust gap, here sharpened by the question of lab-grown versus natural stones."
+            decision="International certification badges (GIA and IGI) sit directly on the home page, for instant credibility."
           />
-
-          <section>
-            <Kicker>Persona</Kicker>
-            <PersonaCard
-              name="Maya"
-              meta="34 · Product Manager · Tel Aviv"
-              description="Maya prefers researching and comparing diamonds online without sales pressure, but is anxious about buying something expensive sight-unseen."
+          <ProblemDecision
+            title="“Will it suit me?”"
+            problem="Scale and proportion are hard to judge on a screen."
+            decision="Photography on real models, so a shopper sees how a piece sits on the body and how big it is, not only an isolated product shot."
+          >
+            <Shot
+              src="/images/work/aloora/collections.webp"
+              alt="The Our Collections section of the ALOORA home page: four collections, each shown on a model"
+              width={1536}
+              height={570}
+              caption="Home page, collections. Captured from the Figma prototype."
             />
-          </section>
-
-          <section className="space-y-5">
-            <Kicker>Pain points &amp; decisions</Kicker>
-            <ProblemDecision
-              title="1. Trust gap in high-value online purchases"
-              problem={`"Is it real?" Anxiety about lab-grown vs. natural stones.`}
-              decision="Featured international certification badges (GIA/IGI) directly on the homepage for instant credibility."
-            />
-            <ProblemDecision
-              title="2. Scale and proportion are hard to judge on a screen"
-              problem={`"Will it suit me?"`}
-              decision="Used lifestyle photography on real models so shoppers can see exactly how a piece fits and scales on the body, not just isolated product shots."
-            />
-            <ProblemDecision
-              title={'3. The "digital barrier" of luxury shopping'}
-              problem="Cluttered, sale-banner-heavy sites make jewelry feel cheap."
-              decision="A high-end editorial layout with full-bleed, edge-to-edge imagery that mimics a luxury magazine rather than a typical storefront."
-            />
-          </section>
-
-          <section>
-            <Kicker>Why</Kicker>
-            <PullQuote>
-              Each solution traces back to a specific moment of hesitation
-              Maya would hit while shopping. The goal wasn&apos;t generic
-              &quot;luxury visuals,&quot; it was removing the exact
-              frictions that make someone abandon an expensive purchase.
-            </PullQuote>
-          </section>
-
-          <section>
-            <FigmaEmbed
-              fileKey="IRFsINNlcfcSURNApbJEKT"
-              fileName="ALOORA"
-              nodeId="173:31"
-              title="ALOORA live prototype"
-            />
-          </section>
-
-          <section>
-            <Kicker>Presentation</Kicker>
-            <FigmaEmbed
-              fileKey="IRFsINNlcfcSURNApbJEKT"
-              fileName="ALOORA"
-              nodeId="1904:993"
-              title="ALOORA presentation deck"
-            />
-          </section>
+          </ProblemDecision>
+          <ProblemDecision
+            title="Luxury that doesn’t look like a sale"
+            problem="Cluttered pages full of sale banners make jewelry feel cheap."
+            decision="An editorial layout with full-width imagery, closer to a magazine than to a typical storefront."
+          />
         </div>
-      </main>
-      <ContactFooter />
-    </>
+      </section>
+
+      <section>
+        <PullQuote>Each decision answers one moment where Maya would hesitate, then leave.</PullQuote>
+      </section>
+
+      <section>
+        <Kicker>Try the prototype</Kicker>
+        <FigmaEmbed fileKey="IRFsINNlcfcSURNApbJEKT" fileName="ALOORA" nodeId="173:31" title="ALOORA prototype" poster="/images/work/aloora/collections.webp" />
+      </section>
+
+      <section>
+        <Kicker>Presentation</Kicker>
+        <FigmaEmbed fileKey="IRFsINNlcfcSURNApbJEKT" fileName="ALOORA" nodeId="1904:993" title="ALOORA presentation" />
+      </section>
+    </CaseStudy>
   );
 }

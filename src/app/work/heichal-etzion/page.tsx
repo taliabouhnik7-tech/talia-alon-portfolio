@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import Nav from "@/components/Nav";
-import ContactFooter from "@/components/ContactFooter";
-import CaseStudyHeader from "@/components/case-study/CaseStudyHeader";
-import MockupCover from "@/components/case-study/MockupCover";
+import CaseStudy, { prose } from "@/components/case-study/CaseStudy";
+import Facts from "@/components/case-study/Facts";
 import FigmaEmbed from "@/components/case-study/FigmaEmbed";
 import Kicker from "@/components/Kicker";
 import ProblemDecision from "@/components/case-study/ProblemDecision";
@@ -15,33 +13,24 @@ export const metadata: Metadata = {
 
 export default function HeichalEtzionPage() {
   return (
-    <>
-      <Nav />
-      <main className="flex-1">
-        <CaseStudyHeader
-          kicker="Case Study · Solo · Real-Client Donation Landing Page"
-          title="Heichal Etzion"
-          context="Built for a real client: a synagogue's renovation fundraising campaign."
-        />
-
-        <div className="mx-auto max-w-4xl space-y-14 px-5 py-12 sm:px-8 sm:py-16">
-          <MockupCover
-            src="/images/work/heichal-etzion-cover.webp"
-            alt="A phone in hand showing the Heichal Etzion donation page"
-            priority
-            fit="cover"
-          />
-
-          <dl className="grid grid-cols-1 gap-x-8 gap-y-3 border-y border-border py-6 text-sm sm:grid-cols-2">
-            <div className="flex gap-2"><dt className="font-semibold text-ink">Client:</dt><dd className="text-ink-secondary">Heichal Etzion synagogue, Hadera</dd></div>
-            <div className="flex gap-2"><dt className="font-semibold text-ink">Role:</dt><dd className="text-ink-secondary">UX/UI design, solo</dd></div>
-            <div className="flex gap-2"><dt className="font-semibold text-ink">Platform:</dt><dd className="text-ink-secondary">Mobile-first web, Hebrew (RTL)</dd></div>
-            <div className="flex gap-2"><dt className="font-semibold text-ink">Tool:</dt><dd className="text-ink-secondary">Figma</dd></div>
-          </dl>
-
+    <CaseStudy
+      slug="heichal-etzion"
+      meta="Solo, real client, donation page"
+      title="Heichal Etzion"
+      intro="A donation page for a synagogue's renovation campaign. Two ways to give, and nothing in the way."
+      cover={{ src: "/images/work/heichal-etzion-cover.webp", alt: "A phone in hand showing the Heichal Etzion donation page", width: 2000, height: 2000 }}
+    >
+      <Facts
+        items={[
+          { label: "Client", value: "Heichal Etzion synagogue, Hadera" },
+          { label: "Role", value: "UX and UI, solo" },
+          { label: "Platform", value: "Mobile-first web, Hebrew (RTL)" },
+          { label: "Tools", value: "Figma" },
+        ]}
+      />
           <section>
             <Kicker>The brief</Kicker>
-            <p className="text-base leading-relaxed text-ink-secondary sm:text-lg">
+            <p className={prose}>
               The synagogue needed a renovation: the ceiling and electrics, new
               benches and chairs, and restoring the ark. The campaign needed one
               page that explains why, and makes giving as easy as possible.
@@ -50,7 +39,7 @@ export default function HeichalEtzionPage() {
 
           <section>
             <Kicker>Key decisions</Kicker>
-            <div className="space-y-4">
+            <div className="space-y-10">
               <ProblemDecision
                 title="Two ways to give, one recommended"
                 problem="Too many payment options slow people down at the moment they decide to give."
@@ -76,7 +65,7 @@ export default function HeichalEtzionPage() {
 
           <section>
             <Kicker>The page, section by section</Kicker>
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <div className="grid grid-cols-2 items-start gap-x-4 gap-y-8 sm:grid-cols-4">
               {[
                 { src: "/images/work/heichal/hero.webp", h: 1242, alt: "Hero: a photo of the synagogue interior with the campaign headline and a Donate now button", c: "Hero: the campaign and one button" },
                 { src: "/images/work/heichal/about.webp", h: 986, alt: "About: fifty years of prayer, and what the renovation covers", c: "Why: fifty years, and what needs fixing" },
@@ -98,12 +87,9 @@ export default function HeichalEtzionPage() {
               fileKey="UGGXC78wiz9N0wYEXXsfWP"
               fileName="Heichal Etzion"
               nodeId="1:452"
-              title="Heichal Etzion live prototype"
+              title="Heichal Etzion prototype" poster="/images/work/heichal/hero.webp"
             />
           </section>
-        </div>
-      </main>
-      <ContactFooter />
-    </>
+    </CaseStudy>
   );
 }

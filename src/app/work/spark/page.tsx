@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Nav from "@/components/Nav";
-import ContactFooter from "@/components/ContactFooter";
-import CaseStudyHeader from "@/components/case-study/CaseStudyHeader";
-import MockupCover from "@/components/case-study/MockupCover";
+import CaseStudy, { prose } from "@/components/case-study/CaseStudy";
+import Facts from "@/components/case-study/Facts";
+import Shot from "@/components/case-study/Shot";
 import FactGrid from "@/components/case-study/FactGrid";
 import FigmaEmbed from "@/components/case-study/FigmaEmbed";
 import Kicker from "@/components/Kicker";
@@ -16,35 +15,33 @@ export const metadata: Metadata = {
 
 export default function SparkPage() {
   return (
-    <>
-      <Nav />
-      <main className="flex-1">
-        <CaseStudyHeader kicker="Case Study · Solo · Mobile App · AI Product" title="SPARK — an AI-powered micro-learning app"
-          context="Solo concept project."
-        />
-
-        <div className="mx-auto max-w-4xl space-y-14 px-5 py-12 sm:px-8 sm:py-16">
-          <MockupCover src="/images/work/spark-cover.webp" alt="SPARK app screens: onboarding, discovery, video feed and profile" priority fit="cover" />
-
-          <dl className="grid grid-cols-1 gap-x-8 gap-y-3 border-y border-border py-6 text-sm sm:grid-cols-2">
-            <div className="flex gap-2"><dt className="font-semibold text-ink">Role:</dt><dd className="text-ink-secondary">UX/UI design, solo</dd></div>
-            <div className="flex gap-2"><dt className="font-semibold text-ink">Platform:</dt><dd className="text-ink-secondary">Mobile, dark mode</dd></div>
-            <div className="flex gap-2"><dt className="font-semibold text-ink">Tools:</dt><dd className="text-ink-secondary">Figma, Lovable</dd></div>
-            <div className="flex gap-2"><dt className="font-semibold text-ink">Year:</dt><dd className="text-ink-secondary">2026</dd></div>
-          </dl>
-
-          <section className="space-y-5 text-base leading-relaxed text-ink-secondary sm:text-lg">
-            <p className="text-xl leading-snug font-semibold tracking-[-0.02em] text-ink sm:text-2xl">What if scrolling made you smarter?</p>
-            <p>
+    <CaseStudy
+      slug="spark"
+      meta="Solo concept, mobile app"
+      title="SPARK"
+      subtitle="Learn like you scroll"
+      intro="A short-video app that uses the scrolling habit for learning, and shows where every fact comes from."
+      cover={{ src: "/images/work/spark-cover.webp", alt: "SPARK screens: onboarding, discovery, video feed and profile", width: 808, height: 628 }}
+    >
+      <Facts
+        items={[
+          { label: "Role", value: "UX and UI, solo" },
+          { label: "Platform", value: "Mobile, dark mode" },
+          { label: "Tools", value: "Figma, Lovable" },
+          { label: "Year", value: "2026" },
+        ]}
+      />
+          <section>
+            <p className={prose}>
               People already spend hours a day in short-video feeds. SPARK uses the same habit for learning:
-              bite-sized videos with AI-generated content, cliffhanger endings that make you tap &ldquo;next&rdquo;,
-              and a community of curious people to learn with.
+              short videos with AI-generated lessons, cliffhanger endings that make you tap &ldquo;next&rdquo;, and
+              a community of curious people to learn with.
             </p>
           </section>
 
           <section>
             <Kicker>The flow</Kicker>
-            <p className="mb-8 text-base leading-relaxed text-ink-secondary sm:text-lg">
+            <p className={`mb-8 ${prose}`}>
               From the first screen to your own profile, in the order a new user
               meets them.
             </p>
@@ -61,7 +58,7 @@ export default function SparkPage() {
 
           <section>
             <Kicker>Key decisions</Kicker>
-            <div className="space-y-4">
+            <div className="space-y-10">
               <ProblemDecision
                 title="A question, not a title"
                 problem="A topic name like “Astronomy” gives no reason to stop scrolling."
@@ -83,16 +80,13 @@ export default function SparkPage() {
           <section>
             <Kicker>Trust built in</Kicker>
             <div className="grid items-center gap-8 sm:grid-cols-[1fr_1.1fr]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Shot
                 src="/images/work/spark/sources.webp"
                 alt="The Sources sheet listing NASA Science, Sky & Telescope and the American Psychological Association"
                 width={804}
-                height={752}
-                loading="lazy"
-                className="block h-auto w-full rounded-[14px] ring-1 ring-rule"
+                height={376}
               />
-              <p className="text-base leading-relaxed text-ink-secondary sm:text-lg">
+              <p className={prose}>
                 The Sources sheet slides up over the video, so checking a fact
                 never means leaving the lesson. Each source opens in one tap.
               </p>
@@ -106,18 +100,14 @@ export default function SparkPage() {
                 { label: "Dark mode", description: "Near-black surfaces so the videos carry the colour, with one bright teal accent for what is active." },
                 { label: "States", description: "Every icon and chip has a default and an active state, built as Figma component variants." },
                 { label: "Category labels", description: "A small label on each video and card (Science, Physics, Psychology) tells you the subject at a glance." },
-                { label: "Tools", description: "Designed in Figma, with Lovable used alongside it." },
               ]}
             />
           </section>
 
           <section>
             <Kicker>Try the prototype</Kicker>
-            <FigmaEmbed fileKey="Q9MFFJCJAWS7Cco8mSn6l0" fileName="SPARK" nodeId="23:885" title="SPARK clickable prototype" />
+            <FigmaEmbed fileKey="Q9MFFJCJAWS7Cco8mSn6l0" fileName="SPARK" nodeId="23:885" title="SPARK prototype" poster="/images/work/spark/feed.webp" />
           </section>
-        </div>
-      </main>
-      <ContactFooter />
-    </>
+    </CaseStudy>
   );
 }

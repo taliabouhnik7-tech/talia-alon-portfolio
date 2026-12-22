@@ -40,6 +40,6 @@ Need Talia:
 Need another session (Figma MCP quota ran out; Behance blocked automated browsing):
 - Export real screens for Bubble, more of ALOORA and Tangled, the Y cover, and sharper covers for Y, Bubble, ALOORA and Tangled (the current ones are 808px wide).
 - Behance now opens in Talia's Chrome after she visits it herself first. AudioCodes Before screens were replaced with the real product screenshots from her Behance board.
-- Bakery: the four screenshots were replaced on Dec 22 2026 with captures of the live red/teal design. Decisions 01 (outlined tabs on desktop), 02 (seven stripes) and 05 (spacing in the theme editor) do not match the live site or code. Ask Talia what happened before rewriting them.
+- Bakery: the four screenshots were replaced on Dec 22 2026 with captures of the live red/teal design. Decisions 01, 02 and 05 were rewritten the same day from Talia's answers. She does not want the old stripes mentioned.
 - Behance has long presentation boards (single images) for Y, Bubble, ALOORA and Tangled. Bring them in as real screens; the Presentation embeds do not load.
 - Check that each Figma file is shared as "Anyone with the link can view" (test the Open in Figma links in a private window).

@@ -24,23 +24,23 @@ type Moment = {
 const moments: Moment[] = [
   {
     number: "01",
-    title: "A mobile pattern that didn't belong on desktop",
+    title: "A category switcher that belongs to the page",
     problem:
-      "The category switcher was a filled, pill-shaped toggle. Natural on a phone, but once the layout opened up to desktop width, it read as an app control sitting inside a website.",
+      "The categories sat on a coloured strip across the page. It looked dated and out of place next to the white background.",
     decision:
-      "Kept the filled pill on mobile. On desktop, gave it an outlined treatment that matches the site's other buttons, with a filled state only when a category is active.",
-    why: "The two versions need to feel like one product, not look identical. Each fits how people tap or click at that size.",
-    shot: { src: "/images/work/bakery/tabs.webp", w: 680, h: 120, alt: "Mobile category switcher with the active category filled in", caption: "On mobile, the filled pill marks the active category." },
+      "Removed the strip. The categories now sit directly on the white page, and only the active one gets a filled red pill. It works the same way on mobile and desktop.",
+    why: "The row blends into the page, so the one thing that stands out is the category you are in.",
+    shot: { src: "/images/work/bakery/tabs.webp", w: 680, h: 120, alt: "Mobile category switcher with the active category filled in", caption: "The filled pill marks the active category." },
   },
   {
     number: "02",
-    title: "A header pattern that changed its mind by screen width",
+    title: "A header that sets the tone",
     problem:
-      "The decorative stripe pattern behind the logo scaled unevenly across phone widths: a different number of stripes depending on the device, some barely wide enough to register. It read as noise, not a calm brand backdrop.",
+      "The header is the first thing a customer sees, so it has to set the tone for the whole site.",
     decision:
-      "Rebuilt it as a single CSS gradient locked to exactly seven equal-width stripes at any screen size. An odd count so the strong brand color always lands on both outer edges.",
-    why: "A pattern that shifts density with viewport width reads as accidental. One that holds its rhythm at every size reads as designed.",
-    shot: { src: "/images/work/bakery/stripes.webp", w: 790, h: 400, alt: "Site header with red, teal and cream swirls behind a dark sign with the bakery name", caption: "The header on the live site today." },
+      "Full-width waves in red, teal and cream, with the bakery name on a dark brown sign in the centre and a button that goes straight to the menu.",
+    why: "To me the waves feel like a premium chocolate brand, and that is the association I wanted for the bakery.",
+    shot: { src: "/images/work/bakery/stripes.webp", w: 790, h: 400, alt: "Site header with red, teal and cream waves behind a dark sign with the bakery name", caption: "The header on mobile." },
   },
   {
     number: "03",
@@ -68,7 +68,7 @@ const moments: Moment[] = [
     problem:
       "Without an admin, every price update, new photo or seasonal promotion would mean editing code. That doesn't work for a one-person business.",
     decision:
-      "Designed an admin dashboard with a live theme editor (colors, type and spacing with a real-time preview), plus a built-in check that flags any color pairing failing WCAG contrast before it ships, and simple tools to add curated homepage sections without touching a file.",
+      "Designed an admin dashboard with a live theme editor (colors, type and corner radius with a real-time preview), plus a built-in check that flags any color pairing failing WCAG contrast before it ships, and simple tools to add curated homepage sections without touching a file.",
     why: "The user of this screen is a business owner on a busy Tuesday, not a developer in a demo. The design has to hold up for her.",
     shot: { src: "/images/work/bakery/admin.webp", w: 956, h: 1480, alt: "Theme editor in the admin with a live preview of a product card above a list of colour fields", caption: "The theme editor in the admin. Preview on top, colours below." },
   },
@@ -142,7 +142,7 @@ export default function BakeryPage() {
         <Kicker>What I took from it</Kicker>
         <p className={prose}>
           The site is live and takes real orders. The site and the admin share one set of design tokens, so I can
-          change a colour, a spacing scale or a whole seasonal section without waiting on a developer.
+          change a colour, a text size or a whole seasonal section without waiting on a developer.
         </p>
         <div className="mt-8">
           <PullQuote>Design it, ship it, watch what customers do, refine. That loop is what I want to bring to a team.</PullQuote>

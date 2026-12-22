@@ -103,8 +103,7 @@ export const projects: Project[] = [
   },
 ];
 
-// The four deepest case studies lead; the rest follow as more work.
-export const FEATURED = ["bakery", "audiocodes", "y-platform", "chef-coach"];
-// In More projects, the ones Talia is proudest of take the first row.
-export const MORE_ORDER = ["bubble", "aloora", "omaka", "spark", "heichal-etzion", "tangled"];
-export const WORK_ORDER = [...FEATURED, ...MORE_ORDER];
+// Shown on the home page, in this order. The bakery leads on its own row.
+// Chef Coach, SPARK, Heichal Etzion and Tangled were taken off the home page on
+// 22 Dec 2026 (Talia's call, to get down to five). Their pages still work by URL.
+export const WORK_ORDER = ["bakery", "audiocodes", "y-platform", "bubble", "aloora"];

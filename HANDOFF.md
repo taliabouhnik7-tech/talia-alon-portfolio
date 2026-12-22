@@ -48,3 +48,14 @@ Need another session (Figma MCP quota ran out; Behance blocked automated browsin
 - Bakery: the four screenshots were replaced on Dec 22 2026 with captures of the live red/teal design. Decisions 01, 02 and 05 were rewritten the same day from Talia's answers. She does not want the old stripes mentioned.
 - Behance has long presentation boards (single images) for Y, Bubble, ALOORA and Tangled. Bring them in as real screens; the Presentation embeds do not load.
 - Check that each Figma file is shared as "Anyone with the link can view" (test the Open in Figma links in a private window).
+
+## Home page cut to five projects (22 Dec 2026)
+
+Talia's decision, after reading what hiring managers say (three to five case studies).
+The home page shows Bakery (lead, own row), AudioCodes, Y, Bubble, ALOORA, plus one text
+link to the OMAKA brand book. Chef Coach, SPARK, Heichal Etzion and Tangled are off the
+home page; their pages still exist at /work/<slug> so old links keep working. To bring one
+back, add its slug to `WORK_ORDER` in `src/data/projects.ts`. The Solo/Team filter was removed.
+
+Still open: Talia's own part in Bubble and ALOORA (she says she did most of it; waiting on
+her answers), and an outcome line per case study.

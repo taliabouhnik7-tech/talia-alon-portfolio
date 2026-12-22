@@ -37,7 +37,7 @@ export default function BubblePage() {
     >
       <Facts
         items={[
-          { label: "Team", value: "Four people" },
+          { label: "Team", value: "Four people. We split the screens between us." },
           { label: "Platform", value: "Mobile app" },
           { label: "Tools", value: "Figma" },
           { label: "Process", value: "Survey, scenarios, feature priorities, wireframes, UI, prototype" },

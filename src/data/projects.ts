@@ -13,7 +13,7 @@ export const projects: Project[] = [
     slug: "bakery",
     title: "Talia Alon Bakery",
     role: "Solo",
-    category: "Live product",
+    category: "Ordering site and admin, live product",
     description:
       "My own ordering site and admin. I designed it in Figma and took it live. Real customers order from it.",
     image: "/images/work/bakery-cover.webp",
@@ -22,16 +22,16 @@ export const projects: Project[] = [
     slug: "audiocodes",
     title: "AudioCodes Meeting Insights",
     role: "Solo",
-    category: "Enterprise SaaS",
+    category: "Enterprise SaaS redesign",
     description:
       "A redesign of the main screen of a meeting-insights product, based on interviews with two people who build it.",
     image: "/images/work/audiocodes-cover.webp",
   },
   {
     slug: "y-platform",
-    title: "Y, a math learning platform",
+    title: "Y",
     role: "Solo",
-    category: "EdTech, UX/UI and branding",
+    category: "Math learning platform",
     description:
       "An online math course for grades 7 to 12. I designed the flows, the catalogue and the brand.",
     image: "/images/work/y-platform-cover.png",
@@ -78,7 +78,7 @@ export const projects: Project[] = [
     slug: "bubble",
     title: "Bubble",
     role: "Team",
-    category: "Mobile app",
+    category: "Location-based mobile app",
     description:
       "A location-based app for getting help from, and meeting, the people around you.",
     image: "/images/work/bubble-cover.png",
@@ -87,7 +87,7 @@ export const projects: Project[] = [
     slug: "aloora",
     title: "ALOORA",
     role: "Team",
-    category: "Luxury e-commerce",
+    category: "Jewelry e-commerce, web and mobile",
     description:
       "A jewelry shop for web and mobile, designed around the doubts of buying diamonds online.",
     image: "/images/work/aloora-cover.png",

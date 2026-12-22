@@ -7,12 +7,15 @@ export default function ProblemDecision({
   problem,
   decision,
   why,
+  labels = ["Problem.", "Decision.", "Why."],
   children,
 }: {
   title: string;
   problem: string;
   decision: string;
   why?: string;
+  /** The three lead-in words. A redesign uses the default; a product built from scratch says what the first version was. */
+  labels?: [string, string, string];
   children?: React.ReactNode;
 }) {
   const row = "text-[16px] leading-[1.6] text-graphite-soft sm:text-[17px]";
@@ -23,16 +26,16 @@ export default function ProblemDecision({
         <h3 className="text-[20px] leading-[1.25] font-semibold tracking-[-0.02em] text-graphite sm:text-[22px]">{title}</h3>
         <div className="space-y-3">
           <p className={row}>
-            <span className={label}>Problem. </span>
+            <span className={label}>{labels[0]} </span>
             {problem}
           </p>
           <p className={row}>
-            <span className={label}>Decision. </span>
+            <span className={label}>{labels[1]} </span>
             {decision}
           </p>
           {why ? (
             <p className={row}>
-              <span className={label}>Why. </span>
+              <span className={label}>{labels[2]} </span>
               {why}
             </p>
           ) : null}

@@ -4,7 +4,6 @@ import Facts from "@/components/case-study/Facts";
 import ProblemDecision from "@/components/case-study/ProblemDecision";
 import PullQuote from "@/components/case-study/PullQuote";
 import Kicker from "@/components/Kicker";
-import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Talia Alon Bakery | Talia Alon",
@@ -12,67 +11,54 @@ export const metadata: Metadata = {
     "A live ordering site and admin for my home bakery. I designed it in Figma and took it into production.",
 };
 
-type Moment = {
-  number: string;
+const dir = "/images/work/bakery";
+
+// Real screens of the live site, captured 22 Dec 2026.
+const flow = [
+  { src: `${dir}/home-mobile.webp`, w: 486, h: 992, alt: "Mobile home screen: wave header, pickup details, category pills and the first products", caption: "Browse by category." },
+  { src: `${dir}/quantity-mobile.webp`, w: 486, h: 992, alt: "Mobile home screen with one product showing a quantity badge and another an open quantity control", caption: "Add with one tap." },
+  { src: `${dir}/summary-mobile.webp`, w: 500, h: 992, alt: "Order summary with two items, two suggestions, a name field and a send on WhatsApp button showing the total", caption: "Check the order and send it on WhatsApp." },
+];
+
+type Change = {
   title: string;
-  problem: string;
-  decision: string;
+  first: string;
+  changed: string;
   why: string;
-  shot?: { src: string; w: number; h: number; alt: string; caption: string };
+  shot: { src: string; w: number; h: number; alt: string; caption: string };
 };
 
-const moments: Moment[] = [
+const changes: Change[] = [
   {
-    number: "01",
-    title: "A category switcher that belongs to the page",
-    problem:
+    title: "The category switcher",
+    first:
       "The categories sat on a coloured strip across the page. It looked dated and out of place next to the white background.",
-    decision:
-      "Removed the strip. The categories now sit directly on the white page, and only the active one gets a filled red pill. It works the same way on mobile and desktop.",
+    changed:
+      "I removed the strip. The categories now sit directly on the white page, and only the active one gets a filled red pill. It works the same way on mobile and desktop.",
     why: "The row blends into the page, so the one thing that stands out is the category you are in.",
-    shot: { src: "/images/work/bakery/tabs.webp", w: 680, h: 120, alt: "Mobile category switcher with the active category filled in", caption: "The filled pill marks the active category." },
+    shot: { src: `${dir}/categories.webp`, w: 486, h: 155, alt: "Pickup details above three category names, the active one in a filled red pill", caption: "The filled pill marks the active category." },
   },
   {
-    number: "02",
-    title: "A header that sets the tone",
-    problem:
-      "The header is the first thing a customer sees, so it has to set the tone for the whole site.",
-    decision:
-      "Full-width waves in red, teal and cream, with the bakery name on a dark brown sign in the centre and a button that goes straight to the menu.",
-    why: "To me the waves feel like a premium chocolate brand, and that is the association I wanted for the bakery.",
-    shot: { src: "/images/work/bakery/stripes.webp", w: 790, h: 400, alt: "Site header with red, teal and cream waves behind a dark sign with the bakery name", caption: "The header on mobile." },
-  },
-  {
-    number: "03",
-    title: "An order summary with no clear focal point",
-    problem:
-      "Early cart rows gave the photo, category badge, product name, price, and quantity control equal visual weight. Nothing told the eye where to land. The screen felt cluttered despite holding very little information.",
-    decision:
-      "Rebuilt the hierarchy so price is the dominant element in every row, the product name reads clearly but secondary, and the quantity/remove controls pull back to a quiet, outlined style.",
+    title: "The order summary",
+    first:
+      "The cart rows gave the photo, category badge, product name, price and quantity control equal visual weight. Nothing told the eye where to land. The screen felt cluttered despite holding very little information.",
+    changed:
+      "I rebuilt the hierarchy so the price is the dominant element in every row, the product name reads clearly but second, and the quantity and remove controls pull back to a quiet outlined style.",
     why: "The price is what a customer checks twice before sending an order. Everything else in the row should support that glance, not compete with it.",
-    shot: { src: "/images/work/bakery/summary.webp", w: 976, h: 1168, alt: "Order summary listing two items with prices, two suggestions and a total of 99 shekels", caption: "The order summary. Orders are sent on WhatsApp." },
+    shot: { src: `${dir}/summary-rows.webp`, w: 500, h: 290, alt: "Two order rows, each with a photo, a name, a large price and small outlined controls", caption: "Price first, controls last." },
   },
   {
-    number: "04",
-    title: "A stepper that only needs to be loud sometimes",
-    problem:
-      "A full-width +/- stepper worked well as an 'add to cart' action, but felt oversized and out of place once a product already had a quantity attached, especially inside the compact cart list.",
-    decision:
-      "Designed a two-state control: a small, quiet count badge at rest, which expands into a compact +/- stepper on demand and collapses again once you're done.",
+    title: "The quantity control",
+    first:
+      "A full-width plus and minus control worked well as an add to cart action, but felt oversized once a product already had a quantity, especially inside the compact cart list.",
+    changed:
+      "I designed a control with two states: a small count badge at rest, which opens into a compact plus and minus control when you tap it and closes again when you are done.",
     why: "The control should only be prominent while someone is using it. The rest of the time it is information, not an invitation to act.",
-    shot: { src: "/images/work/bakery/stepper.webp", w: 940, h: 576, alt: "A product with a small quantity badge above a product with an open quantity stepper", caption: "Top: the resting count badge. Below: the stepper in use." },
-  },
-  {
-    number: "05",
-    title: "An admin built for the person who runs the shop",
-    problem:
-      "Without an admin, every price update, new photo or seasonal promotion would mean editing code. That doesn't work for a one-person business.",
-    decision:
-      "Designed an admin dashboard with a live theme editor (colors, type and corner radius with a real-time preview), plus a built-in check that flags any color pairing failing WCAG contrast before it ships, and simple tools to add curated homepage sections without touching a file.",
-    why: "The person using this screen runs a shop. She is not a developer.",
-    shot: { src: "/images/work/bakery/admin.webp", w: 956, h: 1480, alt: "Theme editor in the admin with a live preview of a product card above a list of colour fields", caption: "The theme editor in the admin. Preview on top, colours below." },
+    shot: { src: `${dir}/quantity.webp`, w: 486, h: 465, alt: "Three products: the first with a red count badge, the second with a plus button, the third with an open plus and minus control", caption: "Top: the count badge at rest. Bottom: the control in use." },
   },
 ];
+
+const frame = "block h-auto w-full rounded-[10px] ring-1 ring-rule";
 
 export default function BakeryPage() {
   return (
@@ -94,6 +80,7 @@ export default function BakeryPage() {
       />
 
       <section className="space-y-5">
+        <Kicker>What I needed</Kicker>
         <p className={prose}>
           I run a home bakery under my own name. I needed an ordering flow a customer can finish in under a minute:
           browse, add to an order, send it to me on WhatsApp, with no payment processing to manage. I also needed to
@@ -116,25 +103,77 @@ export default function BakeryPage() {
       </section>
 
       <section>
-        <Kicker>Five design decisions</Kicker>
+        <Kicker>What I built</Kicker>
+        <p className={prose}>
+          The header is the first thing a customer sees, so it sets the tone: full-width waves in red, teal and cream,
+          the bakery name on a dark brown sign, and a button that goes straight to the menu. To me the waves feel like a
+          premium chocolate brand, and that is the association I wanted for the bakery.
+        </p>
+        <figure className="mt-8">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`${dir}/home-desktop.webp`} width={1309} height={911} alt="Desktop home page: wave header with the bakery name, pickup details, category pills and three product cards" className={frame} />
+          <figcaption className="mt-3 text-[15px] leading-[1.5] text-graphite-soft">The home page on desktop. The site is in Hebrew and reads right to left.</figcaption>
+        </figure>
+        <p className={`mt-10 ${prose}`}>An order takes three steps. There is no account to open and no online payment.</p>
+        <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 sm:gap-x-8">
+          {flow.map((f, i) => (
+            <figure key={f.src}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={f.src} width={f.w} height={f.h} alt={f.alt} loading="lazy" decoding="async" className={frame} />
+              <figcaption className="mt-3 text-[15px] leading-[1.45] text-graphite-soft">
+                <span className="font-semibold text-graphite">{i + 1}. </span>
+                {f.caption}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <Kicker>What I changed after the first version</Kicker>
+        <p className={`mb-8 ${prose}`}>
+          I built the first version, used it, and changed what bothered me. Three of those changes:
+        </p>
         <div className="space-y-10">
-          {moments.map((m) => (
-            <ProblemDecision key={m.number} title={m.title} problem={m.problem} decision={m.decision} why={m.why}>
-              {m.shot ? (
-                <figure className="md:ml-[calc(5/13*100%+1.55rem)]">
-                  <Image
-                    src={m.shot.src}
-                    width={m.shot.w}
-                    height={m.shot.h}
-                    alt={m.shot.alt}
-                    sizes="300px"
-                    className="block h-auto w-full max-w-[300px] rounded-[10px] ring-1 ring-rule"
-                  />
-                  <figcaption className="mt-2 text-[15px] leading-snug text-graphite-soft">{m.shot.caption}</figcaption>
-                </figure>
-              ) : null}
+          {changes.map((c) => (
+            <ProblemDecision
+              key={c.title}
+              title={c.title}
+              problem={c.first}
+              decision={c.changed}
+              why={c.why}
+              labels={["First version.", "What I changed.", "Why."]}
+            >
+              <figure className="md:ml-[calc(5/13*100%+1.55rem)]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={c.shot.src} width={c.shot.w} height={c.shot.h} alt={c.shot.alt} loading="lazy" decoding="async" className={`${frame} max-w-[340px]`} />
+                <figcaption className="mt-2 text-[15px] leading-snug text-graphite-soft">{c.shot.caption}</figcaption>
+              </figure>
             </ProblemDecision>
           ))}
+        </div>
+      </section>
+
+      <section>
+        <Kicker>The admin</Kicker>
+        <div className="grid items-start gap-x-10 gap-y-8 md:grid-cols-[minmax(0,8fr)_minmax(0,5fr)]">
+          <div className="space-y-5">
+            <p className={prose}>
+              Without an admin, every price update, new photo or seasonal promotion would mean editing code. That
+              doesn&apos;t work for a one-person business.
+            </p>
+            <p className={prose}>
+              I designed an admin with a live theme editor: colours, type and corner radius with a real-time preview,
+              a built-in check that flags any colour pairing failing WCAG contrast before it ships, and simple tools to
+              add sections to the home page without touching a file.
+            </p>
+            <p className={prose}>The person using this screen runs a shop. She is not a developer.</p>
+          </div>
+          <figure>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${dir}/admin.webp`} width={956} height={1480} alt="Theme editor in the admin with a live preview of a product card above a list of colour fields" loading="lazy" decoding="async" className={`${frame} max-w-[340px]`} />
+            <figcaption className="mt-2 text-[15px] leading-snug text-graphite-soft">The theme editor. Preview on top, colours below.</figcaption>
+          </figure>
         </div>
       </section>
 

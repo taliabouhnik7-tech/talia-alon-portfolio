@@ -74,3 +74,11 @@ whose boxes match that screen. The invented learning app and the fake tap intera
 The view zooms in as the phone forms. If the bakery home screen changes, recapture the image at
 486 x 992 and adjust the `UI` rects in `Background.tsx`.
 Home work section: one row per project, cover left, text right with a "View case study" link.
+
+## Bakery case study restructured (22 Dec 2026)
+
+Talia built the bakery from scratch, so the page no longer reads like a redesign. Order: What I needed,
+What I built (desktop home, then the three-step order flow on mobile), What I changed after the first
+version (category switcher, order summary, quantity control, labelled "First version / What I changed / Why"),
+The admin, What I took from it. Screens were recaptured from the live site on 22 Dec 2026 in
+`public/images/work/bakery/`. Pages now always open at the top (`SmoothScroll.tsx` resets Lenis on navigation).

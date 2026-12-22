@@ -24,7 +24,7 @@ export default function CaseStudy({
 }) {
   return (
     <>
-      <Nav />
+      <Nav back />
       <main id="main" className="flex-1">
         <CaseStudyHeader meta={meta} title={title} subtitle={subtitle} intro={intro} />
         <div className="mx-auto max-w-4xl space-y-14 px-5 py-12 sm:space-y-16 sm:px-8 sm:py-16">

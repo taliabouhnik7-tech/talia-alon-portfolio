@@ -90,3 +90,38 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/*
+ * Hero build: the header's parts wait, hidden, while a flock of cursors marks
+ * each one out and "places" it. If the script never runs they appear on their
+ * own after a moment, and people who prefer less motion see them at once.
+ */
+.hero-build [data-build] {
+  opacity: 0;
+  animation: hero-build-fallback 0.4s 6s forwards;
+}
+.hero-build [data-build].is-in {
+  opacity: 1;
+  animation: hero-build-in 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes hero-build-fallback {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes hero-build-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-build [data-build] {
+    opacity: 1;
+    animation: none;
+  }
+}

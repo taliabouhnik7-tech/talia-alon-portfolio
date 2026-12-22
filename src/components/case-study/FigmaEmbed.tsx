@@ -13,23 +13,26 @@ export default function FigmaEmbed({
   nodeId,
   title,
   poster,
+  device = "desktop",
 }: {
   fileKey: string;
   fileName: string;
   nodeId: string;
   title: string;
   poster?: string;
+  /** A phone prototype is scaled to fit whole, in a taller frame, so the phone is never cut off. */
+  device?: "desktop" | "mobile";
 }) {
   const [open, setOpen] = useState(false);
   const dash = nodeId.replace(":", "-");
   const slug = encodeURIComponent(fileName.replace(/\s+/g, "-"));
-  const params = `node-id=${dash}&starting-point-node-id=${dash}&scaling=scale-down-width&content-scaling=fixed`;
+  const params = `node-id=${dash}&starting-point-node-id=${dash}&scaling=${device === "mobile" ? "scale-down" : "scale-down-width"}&content-scaling=fixed`;
   const openUrl = `https://www.figma.com/proto/${fileKey}/${slug}?${params}`;
   const embedUrl = `https://embed.figma.com/proto/${fileKey}/${slug}?${params}&embed-host=talia-alon-portfolio&hide-ui=1`;
 
   return (
     <div className="overflow-hidden rounded-[12px] bg-canvas ring-1 ring-rule">
-      <div className="relative aspect-[4/3] w-full sm:aspect-[16/10]">
+      <div className={`relative w-full ${device === "mobile" ? "aspect-[3/4] sm:aspect-[4/3]" : "aspect-[4/3] sm:aspect-[16/10]"}`}>
         {open ? (
           <>
             <p aria-hidden className="absolute inset-0 flex items-center justify-center px-6 text-center text-[15px] text-graphite-soft">

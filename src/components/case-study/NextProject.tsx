@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BackLink from "@/components/BackLink";
 import { projects, WORK_ORDER } from "@/data/projects";
 
 /** Closes a case study with the way onward: the next project in the home page order. */
@@ -15,9 +16,9 @@ export default function NextProject({ current }: { current: string }) {
             {next.title}
           </span>
         </Link>
-        <Link href="/#work" className="text-[15px] text-graphite-soft underline decoration-graphite/20 underline-offset-4 hover:text-graphite">
-          All work
-        </Link>
+        <BackLink className="text-[15px] text-graphite-soft underline decoration-graphite/20 underline-offset-4 hover:text-graphite">
+          Back to all work
+        </BackLink>
       </div>
     </nav>
   );

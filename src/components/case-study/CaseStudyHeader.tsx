@@ -1,4 +1,4 @@
-import Link from "next/link";
+import BackLink from "@/components/BackLink";
 
 export default function CaseStudyHeader({
   meta,
@@ -13,9 +13,9 @@ export default function CaseStudyHeader({
 }) {
   return (
     <div className="mx-auto max-w-4xl px-5 pt-10 sm:px-8 sm:pt-14">
-      <Link href="/#work" className="text-[15px] text-graphite-soft underline decoration-graphite/20 underline-offset-4 transition-colors hover:text-graphite">
-        All work
-      </Link>
+      <BackLink className="text-[15px] text-graphite-soft underline decoration-graphite/20 underline-offset-4 transition-colors hover:text-graphite">
+        Back to all work
+      </BackLink>
       <p className="mt-10 text-[15px] text-graphite-soft">{meta}</p>
       <h1 className="mt-3 text-[40px] leading-[1.02] font-semibold tracking-[-0.035em] text-graphite sm:text-[60px]">
         {title}

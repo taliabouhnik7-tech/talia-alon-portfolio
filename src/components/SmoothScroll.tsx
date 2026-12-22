@@ -12,6 +12,7 @@ import Lenis from "lenis";
 export default function SmoothScroll() {
   const lenisRef = useRef<Lenis | null>(null);
   const pathname = usePathname();
+  const prevPath = useRef<string | null>(null);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -38,6 +39,13 @@ export default function SmoothScroll() {
   }, []);
 
   useEffect(() => {
+    // Remember where the visitor came from, so a case study can send them back to the same spot.
+    try {
+      sessionStorage.setItem("prevPath", prevPath.current ?? "");
+    } catch {
+      /* ignore */
+    }
+    prevPath.current = pathname;
     if (window.location.hash) return;
     const lenis = lenisRef.current;
     if (lenis) lenis.scrollTo(0, { immediate: true, force: true });

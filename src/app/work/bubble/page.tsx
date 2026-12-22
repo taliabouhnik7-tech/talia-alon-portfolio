@@ -99,12 +99,12 @@ export default function BubblePage() {
 
       <section>
         <Kicker>Try the prototype</Kicker>
-        <FigmaEmbed fileKey="jF3JgkJZQszBSHgztRcIAl" fileName="Bubble" nodeId="419:1128" title="Bubble prototype" />
+        <FigmaEmbed fileKey="jF3JgkJZQszBSHgztRcIAl" fileName="Bubble" nodeId="419:1128" title="Bubble prototype" device="mobile" />
       </section>
 
       <section>
         <Kicker>Presentation</Kicker>
-        <FigmaEmbed fileKey="jF3JgkJZQszBSHgztRcIAl" fileName="Bubble" nodeId="1204:645" title="Bubble presentation" />
+        <FigmaEmbed fileKey="jF3JgkJZQszBSHgztRcIAl" fileName="Bubble" nodeId="1204:645" title="Bubble presentation" device="mobile" />
       </section>
     </CaseStudy>
   );

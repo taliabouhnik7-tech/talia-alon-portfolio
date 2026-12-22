@@ -33,7 +33,7 @@ export default function FigmaEmbed({
         {open ? (
           <>
             <p aria-hidden className="absolute inset-0 flex items-center justify-center px-6 text-center text-[15px] text-graphite-soft">
-              Loading from Figma. This can take a few seconds.
+              Loading from Figma. If nothing appears, use the Open in Figma link below.
             </p>
             <iframe src={embedUrl} title={title} allowFullScreen className="absolute inset-0 h-full w-full" />
           </>

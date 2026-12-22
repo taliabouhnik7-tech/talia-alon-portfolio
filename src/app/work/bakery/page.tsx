@@ -8,7 +8,7 @@ import Kicker from "@/components/Kicker";
 export const metadata: Metadata = {
   title: "Talia Alon Bakery | Talia Alon",
   description:
-    "A live ordering site and admin for my home bakery. I designed it in Figma and took it into production.",
+    "A live ordering site and admin for my home bakery. I designed the site in Figma and took it into production.",
 };
 
 const dir = "/images/work/bakery";

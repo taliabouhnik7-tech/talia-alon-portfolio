@@ -59,3 +59,9 @@ back, add its slug to `WORK_ORDER` in `src/data/projects.ts`. The Solo/Team filt
 
 Still open: Talia's own part in Bubble and ALOORA (she says she did most of it; waiting on
 her answers), and an outcome line per case study.
+
+## CV rebuilt (22 Dec 2026), with Talia's approval
+
+`public/cv/Talia_Alon_CV.pdf` is now generated from `cv-source/cv.html` (print to A4 PDF from Chrome).
+Changed: bakery first with a live link, new profile, real Ariel University bullets, Bubble line.
+Talia is not sure of her teaching dates, so the CV and the site give no years or duration for teaching. Do not add them.
